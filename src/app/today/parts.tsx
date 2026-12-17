@@ -28,20 +28,36 @@ export function Bubble({
   children: React.ReactNode;
   tone?: "plain" | "hint" | "good" | "answer";
 }) {
-  const toneClass = {
-    plain: "bg-card border-line",
-    hint: "bg-[#fff8e1] border-bear",
-    good: "bg-[#eaf6ec] border-[#7cbf8a]",
-    answer: "bg-[#eef3fa] border-coat",
+  const [bg, bd] = {
+    plain: ["var(--card)", "var(--line)"],
+    hint: ["#fff8e1", "var(--bear)"],
+    good: ["#eaf6ec", "#7cbf8a"],
+    answer: ["#eef3fa", "var(--coat)"],
   }[tone];
   return (
-    <div className="flex items-start gap-3" role="status">
+    <div className="flex items-start gap-7" role="status">
       <div className="flex w-20 shrink-0 flex-col items-center">
         <Portrait img={img} name={name} />
         <span className="mt-1 text-sm font-bold text-ink-soft">{name}</span>
       </div>
-      {/* 캐릭터 대사는 왼쪽 정렬. 긴 글은 문장·쉼표에서 먼저 나누고 줄 길이를 비슷하게 */}
-      <p className={`bubble-text flex-1 rounded-2xl border-2 px-5 py-3 text-left text-lg text-balance ${toneClass}`}>{phrases(children)}</p>
+      {/* 말풍선 가운데를 캐릭터 그림 가운데(80px 높이)에 맞춤 */}
+      <div className="flex min-h-20 flex-1 items-center">
+        <div className="relative w-full rounded-3xl border-2 px-5 py-3" style={{ background: bg, borderColor: bd }}>
+          {/* 웹툰 말풍선 꼬리: 캐릭터 쪽으로 휘어짐 (오른쪽 끝이 테두리를 덮어 이어져 보임) */}
+          <svg
+            aria-hidden
+            width="30"
+            height="30"
+            viewBox="0 0 30 30"
+            className="absolute"
+            style={{ left: -27, top: "min(50%, 40px)", transform: "translateY(-45%)" }}
+          >
+            <path d="M30 4 C20 8 9 15 1 26 C11 22 21 21 30 21" fill={bg} stroke={bd} strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+          {/* 캐릭터 대사는 왼쪽 정렬. 긴 글은 문장·쉼표에서 먼저 나누고 줄 길이를 비슷하게 */}
+          <p className="bubble-text text-left text-lg text-balance">{phrases(children)}</p>
+        </div>
+      </div>
     </div>
   );
 }
