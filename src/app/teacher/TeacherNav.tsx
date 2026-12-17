@@ -4,6 +4,7 @@ const LINKS = [
   ["/teacher", "현황판"],
   ["/teacher/content", "학습 내용 고치기"],
   ["/teacher/data", "학년별 미리보기"],
+  ["/teacher/try", "4단계 해 보기"],
   ["/teacher/banned", "금지어"],
   ["/teacher/manage", "엑셀 · 새 학년도"],
 ] as const;
