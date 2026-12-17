@@ -89,6 +89,15 @@ body {
 /* 학생 별명: 제목 글꼴(주아) + 파란 코트색으로 눈에 띄게 */
 .nick { font-family: var(--font-jua), sans-serif; color: var(--coat); font-size: 1.12em; letter-spacing: 0.03em; }
 
+/* 수사 완료 축하 (today/Celebrate.tsx) */
+.celebrate-hop { animation: dd-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both, dd-hop 1.4s ease-in-out 0.6s infinite; transform-origin: 50% 100%; }
+.celebrate-hop-late { animation-delay: 0.2s, 0.9s; }
+.celebrate-bit { animation: dd-twinkle 1.8s ease-in-out infinite; }
+@keyframes dd-pop { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes dd-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.05, 0.95); } 40% { transform: translateY(-14px) scale(0.97, 1.03); } 65% { transform: translateY(0) scale(1.03, 0.97); } }
+@keyframes dd-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+@media (prefers-reduced-motion: reduce) { .celebrate-hop, .celebrate-bit { animation: none; } }
+
 /* 긴 글 줄바꿈: 문장·쉼표 덩어리에서 먼저, 그다음 줄 길이 비슷하게 (components/Phrases.tsx) */
 .phrase { display: inline-block; max-width: 100%; text-wrap: balance; }
 /* 한글은 낱말 중간에서 자르지 않고 띄어쓰기에서만 */

@@ -25,6 +25,7 @@ import SceneCard from "./SceneCard";
 import Notebook from "./Notebook";
 import { Bubble, SubmitButton } from "./parts";
 import { Nick } from "@/components/Phrases";
+import Celebrate from "./Celebrate";
 
 export const metadata = { title: "오늘의 수사 · 똑똑아침말" };
 
@@ -118,9 +119,7 @@ async function Body({ me, today }: { me: CurrentStudent; today: Today }) {
     return (
       <section className="flex flex-col gap-6">
         <Center>
-          <p className="text-6xl" aria-hidden>
-            🎉
-          </p>
+          <Celebrate />
           <h1 className="mt-3 text-3xl font-bold">오늘 수사 완료!</h1>
           <p className="mt-2 text-lg text-ink-soft">
             {stage}단계 · {STAGE_NAMES[stage]}
