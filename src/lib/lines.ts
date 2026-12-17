@@ -23,7 +23,7 @@ const TABLE: Record<2 | 3 | 4 | 5, Omit<Speaker, "img"> & Record<Form, { enter: 
   2: {
     name: "고냥이",
     face: "🐱",
-    robot: { enter: "단어를 슬쩍 바꿔 놨다냥. 찾아보시지!", correct: "칫, 들켰다냥!", wrong: "속았지냥~" },
+    robot: { enter: "단어를 슬쩍 바꿔 놨다냥. 찾아보시지!", correct: "칫, 들켰다냥!", wrong: "속았구냥~" },
     half: { enter: "고글이 자꾸 흘러내린다냥…", correct: "어? 몸이 가벼워졌다냥…", wrong: "헤헤, 아직은 내가 이긴다냥!" },
     animal: { enter: "비슷한 말 찾기, 나도 같이 할래냥!", correct: "역시 똑똑하다냥!", wrong: "힌트 보면 금방 찾을 거다냥!" },
   },

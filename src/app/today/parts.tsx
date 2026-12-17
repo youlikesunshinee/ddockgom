@@ -4,14 +4,11 @@ import Image from "next/image";
 import { useFormStatus } from "react-dom";
 import { phrases } from "@/components/Phrases";
 
-/** 캐릭터 그림 (크림색 바탕 그림도 어울리게 종이색 동그라미 안에) */
-export function Portrait({ img, name, size = 80 }: { img: string; name: string; size?: number }) {
+/** 캐릭터 그림 (동그라미 없이 단독으로) */
+export function Portrait({ img, name, size = 112 }: { img: string; name: string; size?: number }) {
   return (
-    <span
-      className="relative block shrink-0 overflow-hidden rounded-full border-2 border-line bg-paper"
-      style={{ width: size, height: size }}
-    >
-      <Image src={img} alt={name} fill sizes={`${size * 2}px`} className="object-contain p-1" />
+    <span className="relative block shrink-0" style={{ width: size, height: size }}>
+      <Image src={img} alt={name} fill sizes={`${size * 2}px`} className="object-contain" />
     </span>
   );
 }
@@ -35,13 +32,13 @@ export function Bubble({
     answer: ["#eef3fa", "var(--coat)"],
   }[tone];
   return (
-    <div className="flex items-start gap-7" role="status">
-      <div className="flex w-20 shrink-0 flex-col items-center">
+    <div className="flex items-start gap-6" role="status">
+      <div className="flex w-28 shrink-0 flex-col items-center">
         <Portrait img={img} name={name} />
-        <span className="mt-1 text-sm font-bold text-ink-soft">{name}</span>
+        <span className="-mt-1 text-sm font-bold text-ink-soft">{name}</span>
       </div>
-      {/* 말풍선 가운데를 캐릭터 그림 가운데(80px 높이)에 맞춤 */}
-      <div className="flex min-h-20 flex-1 items-center">
+      {/* 말풍선 가운데를 캐릭터 그림 가운데(112px 높이)에 맞춤 */}
+      <div className="flex min-h-28 flex-1 items-center">
         <div className="relative w-full rounded-3xl border-2 px-5 py-3" style={{ background: bg, borderColor: bd }}>
           {/* 웹툰 말풍선 꼬리: 캐릭터 쪽으로 휘어짐 (오른쪽 끝이 테두리를 덮어 이어져 보임) */}
           <svg
@@ -50,7 +47,7 @@ export function Bubble({
             height="30"
             viewBox="0 0 30 30"
             className="absolute"
-            style={{ left: -27, top: "min(50%, 40px)", transform: "translateY(-45%)" }}
+            style={{ left: -27, top: "min(50%, 56px)", transform: "translateY(-45%)" }}
           >
             <path d="M30 4 C20 8 9 15 1 26 C11 22 21 21 30 21" fill={bg} stroke={bd} strokeWidth="2" strokeLinejoin="round" />
           </svg>
