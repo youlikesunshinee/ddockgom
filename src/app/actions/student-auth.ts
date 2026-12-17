@@ -23,6 +23,11 @@ const LOCK_MINUTES = 5;
 
 const normalize = (s: string) => s.normalize("NFC").trim().replace(/\s+/g, " ");
 const isPin = (s: string) => /^\d{4}$/.test(s);
+/** 별명 비교용: 태블릿 자판이 첫 글자를 대문자로 바꾸거나 띄어쓰기가 달라도 같은 별명으로 봄 (Youn = youn = you n) */
+const sameNick = (a: string, b: string) => {
+  const k = (s: string) => normalize(s).replace(/\s+/g, "").toLowerCase();
+  return k(a) === k(b);
+};
 
 type Found =
   | { kind: "bad"; error: string }
@@ -38,11 +43,11 @@ async function findStudent(numberRaw: string, nicknameRaw: string): Promise<Foun
   if (!nickname || nickname.length > 20) return { kind: "bad", error: "별명은 1~20자로 써요." };
   const row = await store().getStudentByNumber(number);
   if (!row) return { kind: "new", number, nickname };
-  if (normalize(row.nickname) !== nickname) return { kind: "taken" };
+  if (!sameNick(row.nickname, nickname)) return { kind: "taken" };
   return { kind: "ok", row };
 }
 
-const TAKEN = "이 번호는 다른 별명으로 이미 등록되어 있어요. 번호와 별명을 다시 확인해 볼까요?";
+const TAKEN = "이 번호는 다른 별명으로 이미 등록되어 있어요. 처음 쓴 별명이 기억나지 않으면 선생님께 물어봐요.";
 
 /** 처음 온 학생: 번호·별명·비밀번호로 바로 등록하고 로그인 */
 async function register(number: number, nickname: string, pin: string, keep: { number: string; nickname: string }): Promise<LoginState> {
