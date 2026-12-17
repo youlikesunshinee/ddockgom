@@ -6,10 +6,14 @@ import { phrases } from "@/components/Phrases";
 
 /** 캐릭터 그림 (동그라미 없이 단독으로) */
 export function Portrait({ img, name, size = 112 }: { img: string; name: string; size?: number }) {
+  // 별햄이는 똑곰이보다 훨씬 작은 햄스터: 같은 자리에서 1/3 크기로, 발이 바닥에 닿게
+  const inner = img.includes("hamster") ? Math.round(size / 3) : size;
   return (
-    <span className="relative block shrink-0" style={{ width: size, height: size }}>
-      {/* 흰 캐릭터(별햄이)도 크림색 바탕에서 또렷하게: 아주 옅은 그림자 */}
-      <Image src={img} alt={name} fill sizes={`${size * 2}px`} className="object-contain drop-shadow-[0_2px_3px_rgba(80,60,30,0.28)]" />
+    <span className="relative flex shrink-0 items-end justify-center" style={{ width: size, height: size }}>
+      <span className="relative block" style={{ width: inner, height: inner }}>
+        {/* 흰 캐릭터(별햄이)도 크림색 바탕에서 또렷하게: 아주 옅은 그림자 */}
+        <Image src={img} alt={name} fill sizes={`${inner * 2}px`} className="object-contain object-bottom drop-shadow-[0_2px_3px_rgba(80,60,30,0.28)]" />
+      </span>
     </span>
   );
 }
