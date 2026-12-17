@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import Redis from "ioredis";
 import {
   DuplicateError,
   type DailyCompletionRow,
@@ -16,8 +17,10 @@ import {
 } from "./store";
 
 // ─────────────────────────────────────────────────────────────
-// 버셀 저장소 (Upstash Redis). 버셀 Storage 탭에서 붙이면
-// KV_REST_API_URL·KV_REST_API_TOKEN (또는 UPSTASH_REDIS_REST_URL·_TOKEN) 이 자동으로 생깁니다.
+// 버셀 저장소 (Redis). 버셀 Storage 탭에서 붙이면 열쇠가 자동으로 생깁니다:
+//  - Upstash: KV_REST_API_URL·KV_REST_API_TOKEN (또는 UPSTASH_REDIS_REST_URL·_TOKEN) → 웹(REST)으로
+//  - 그 밖의 Redis: REDIS_URL (redis://…) → 직접 연결
+// (Connection Name 칸을 비워 둬야 이 이름 그대로 들어옵니다)
 //
 // 한 번에 다 읽고 쓰지 않도록 작게 나눠 둡니다 (1년 치가 쌓여도 빠르게):
 //   dd:st        학생 id → 학생            dd:st_no   번호 → 학생 id
@@ -29,10 +32,25 @@ import {
 
 const URL_ = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
 const TOKEN = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-export const hasRedis = () => Boolean(URL_() && TOKEN());
+/** 버셀 Redis 연결이 주는 주소 (redis://… 또는 rediss://…) */
+const TCP_URL = () => process.env.REDIS_URL || process.env.KV_URL || "";
+const restMode = () => Boolean(URL_() && TOKEN());
+export const hasRedis = () => restMode() || Boolean(TCP_URL());
 
 type Arg = string | number;
 type Reply = { result?: unknown; error?: string };
+
+// REDIS_URL 방식: 서버 안에서 연결 하나를 계속 씀
+let tcp: Redis | null = null;
+function client(): Redis {
+  if (!tcp) {
+    tcp = new Redis(TCP_URL(), { maxRetriesPerRequest: 3, enableAutoPipelining: true, lazyConnect: false });
+    tcp.on("error", (e) => console.error("Redis 연결 오류:", e.message));
+  }
+  return tcp;
+}
+/** ioredis 는 없는 값을 null, 해시/목록을 배열로 돌려줌 → REST 와 같은 모양 */
+const tcpCmd = (args: Arg[]) => client().call(String(args[0]), ...args.slice(1).map(String));
 
 async function call(pathPart: string, body: unknown): Promise<unknown> {
   const res = await fetch(URL_() + pathPart, {
@@ -45,13 +63,15 @@ async function call(pathPart: string, body: unknown): Promise<unknown> {
   return res.json();
 }
 async function cmd<T = unknown>(...args: Arg[]): Promise<T> {
+  if (!restMode()) return (await tcpCmd(args)) as T;
   const r = (await call("", args)) as Reply;
   if (r.error) throw new Error(`저장소 오류: ${r.error}`);
   return r.result as T;
 }
 async function pipe(cmds: Arg[][]): Promise<unknown[]> {
   if (cmds.length === 0) return [];
-  const rs = (await call("/pipeline", cmds)) as Reply[];
+  if (!restMode()) return Promise.all(cmds.map(tcpCmd));
+  const rs =(await call("/pipeline", cmds)) as Reply[];
   return rs.map((r) => {
     if (r.error) throw new Error(`저장소 오류: ${r.error}`);
     return r.result;
