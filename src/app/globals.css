@@ -105,6 +105,12 @@ body {
 @keyframes dd-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
 @media (prefers-reduced-motion: reduce) { .celebrate-hop, .celebrate-bit { animation: none; } }
 
+/* 도착 장면 (today/PlaceIntro.tsx): 장소가 먼저, 깡깡단은 조금 뒤에 불쑥 */
+.place-agent { animation: dd-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.9s both; transform-origin: 50% 100%; }
+.place-agent-line { animation: dd-fade 0.4s ease-out 1.3s both; }
+@keyframes dd-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .place-agent, .place-agent-line { animation: none; } }
+
 /* 긴 글 줄바꿈: 문장·쉼표 덩어리에서 먼저, 그다음 줄 길이 비슷하게 (components/Phrases.tsx) */
 .phrase { display: inline-block; max-width: 100%; text-wrap: balance; }
 /* 한글은 낱말 중간에서 자르지 않고 띄어쓰기에서만 */

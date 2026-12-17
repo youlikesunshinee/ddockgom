@@ -27,6 +27,8 @@ import { Bubble, SubmitButton } from "./parts";
 import { Nick } from "@/components/Phrases";
 import Celebrate from "./Celebrate";
 import Backdrop from "@/components/Backdrop";
+import { placeFor } from "@/lib/places";
+import PlaceIntro from "./PlaceIntro";
 
 export const metadata = { title: "오늘의 수사 · 똑똑아침말" };
 
@@ -49,7 +51,8 @@ export default async function TodayPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">
-      <Backdrop />
+      {/* 배경: 오늘 수사하는 장소 (끝난 날은 마을 전체) */}
+      <Backdrop img={today.kind === "stage" && !today.scene ? placeFor(today.stage, today.set.week_no).img : undefined} />
       <header className="mb-6 flex items-center justify-between gap-3 rounded-2xl bg-card px-5 py-3">
         <span className="font-bold">
           🔎 <Nick>{me.nickname}</Nick> 탐정
@@ -176,34 +179,42 @@ async function Body({ me, today }: { me: CurrentStudent; today: Today }) {
     return <Stage1Cards setId={set.id} cards={await buildCards(set)} intro={intro} />;
   }
 
+  const place = placeFor(stage, set.week_no);
+
   if (stage === 2 || stage === 3) {
     const [items, recs] = await Promise.all([
       stage === 2 ? buildStage2(set) : buildStage3(set),
       store().listLearningRecords(set.id, stage),
     ]);
+    const lines = stageLines(stage, form);
     return (
-      <Quiz
-        key={`${set.id}-${stage}`}
-        setId={set.id}
-        stage={stage}
-        items={items}
-        answered={recs.map((r) => r.no)}
-        lines={stageLines(stage, form)}
-      />
+      <PlaceIntro key={`${set.id}-${stage}-intro`} place={place} agent={lines} show={recs.length === 0}>
+        <Quiz
+          key={`${set.id}-${stage}`}
+          setId={set.id}
+          stage={stage}
+          items={items}
+          answered={recs.map((r) => r.no)}
+          lines={lines}
+        />
+      </PlaceIntro>
     );
   }
 
   if (stage === 4) {
     const [words, rec] = await Promise.all([stage4Words(set), store().getSentenceRecord(set.id)]);
+    const lines = stageLines(4, form);
     return (
-      <Stage4
-        key={set.id}
-        setId={set.id}
-        words={words.map((w) => ({ word: w.word, pos: w.pos, meaning: w.meaning, example: w.example }))}
-        situation={isSituationTask(words)}
-        initial={rec?.attempts ?? []}
-        lines={stageLines(4, form)}
-      />
+      <PlaceIntro key={`${set.id}-4-intro`} place={place} agent={lines} show={!rec?.attempts?.length}>
+        <Stage4
+          key={set.id}
+          setId={set.id}
+          words={words.map((w) => ({ word: w.word, pos: w.pos, meaning: w.meaning, example: w.example }))}
+          situation={isSituationTask(words)}
+          initial={rec?.attempts ?? []}
+          lines={lines}
+        />
+      </PlaceIntro>
     );
   }
 
@@ -231,14 +242,16 @@ async function Body({ me, today }: { me: CurrentStudent; today: Today }) {
   }
   const [items, recs] = await Promise.all([buildStage5(set, nos), store().listLearningRecords(set.id, 5)]);
   return (
-    <Quiz
-      key={`${set.id}-5`}
-      setId={set.id}
-      stage={5}
-      items={items}
-      answered={recs.map((r) => r.no)}
-      lines={lines}
-    />
+    <PlaceIntro key={`${set.id}-5-intro`} place={place} agent={lines} show={recs.length === 0}>
+      <Quiz
+        key={`${set.id}-5`}
+        setId={set.id}
+        stage={5}
+        items={items}
+        answered={recs.map((r) => r.no)}
+        lines={lines}
+      />
+    </PlaceIntro>
   );
 }
 
