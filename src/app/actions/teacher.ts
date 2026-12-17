@@ -84,6 +84,21 @@ export async function removeBanned(form: FormData) {
   revalidatePath("/teacher/banned");
 }
 
+// 별명 바꾸기: 학생이 처음 쓴 별명이 기억나지 않거나 잘못 등록됐을 때
+export async function renameStudent(form: FormData) {
+  await requireTeacher();
+  const id = String(form.get("id") ?? "");
+  const nickname = String(form.get("nickname") ?? "")
+    .normalize("NFC")
+    .replace(/[​-‍⁠-⁤﻿]/g, "")
+    .trim()
+    .replace(/\s+/g, " ");
+  if (!nickname || nickname.length > 20) return;
+  if (!(await store().getStudent(id))) return;
+  await store().updateStudent(id, { nickname, failed_attempts: 0, locked_until: null });
+  revalidatePath("/teacher", "layout");
+}
+
 // 비밀번호 초기화:비번을 지우고 session_version 을 올려 그 탭의 로그인도 끊습니다 (PRD 6.1)
 export async function resetPin(form: FormData) {
   await requireTeacher();

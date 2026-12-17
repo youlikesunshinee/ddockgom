@@ -21,7 +21,9 @@ export type LoginState = {
 const MAX_FAILS = 5;
 const LOCK_MINUTES = 5;
 
-const normalize = (s: string) => s.normalize("NFC").trim().replace(/\s+/g, " ");
+// 눈에 안 보이는 글자(복사·자판이 끼워 넣는 것)는 빼고 비교·저장
+const normalize = (s: string) =>
+  s.normalize("NFC").replace(/[​-‍⁠-⁤﻿]/g, "").trim().replace(/\s+/g, " ");
 const isPin = (s: string) => /^\d{4}$/.test(s);
 /** 별명 비교용: 태블릿 자판이 첫 글자를 대문자로 바꾸거나 띄어쓰기가 달라도 같은 별명으로 봄 (Youn = youn = you n) */
 const sameNick = (a: string, b: string) => {

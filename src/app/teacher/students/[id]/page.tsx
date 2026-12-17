@@ -5,7 +5,7 @@ import { store, storeReady } from "@/lib/store";
 import SetupNotice from "@/components/SetupNotice";
 import { recentAccuracy, WEEKS_PER_GRADE } from "@/lib/learning";
 import { pct, rate, topWrong } from "@/lib/stats";
-import { allowRediagnosis, resetPin, setGrade } from "@/app/actions/teacher";
+import { allowRediagnosis, renameStudent, resetPin, setGrade } from "@/app/actions/teacher";
 import ResetButton from "../../ResetButton";
 import TeacherNav from "../../TeacherNav";
 
@@ -65,6 +65,18 @@ export default async function StudentPage({ params }: PageProps<"/teacher/studen
               ))}
             </select>
             <button className="btn btn-soft min-h-0 px-4 py-2">학년 바꾸기</button>
+          </form>
+          <form key={`n-${s.nickname}`} action={renameStudent} className="flex items-center gap-2">
+            <input type="hidden" name="id" value={s.id} />
+            <input
+              name="nickname"
+              defaultValue={s.nickname}
+              maxLength={20}
+              required
+              aria-label="별명"
+              className="w-36 rounded-lg border-2 border-line bg-white px-2 py-1.5"
+            />
+            <button className="btn btn-soft min-h-0 px-4 py-2">별명 바꾸기</button>
           </form>
           <form action={allowRediagnosis}>
             <input type="hidden" name="id" value={s.id} />

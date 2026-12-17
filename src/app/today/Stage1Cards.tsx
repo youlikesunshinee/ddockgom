@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import { completeStage } from "@/app/actions/learning";
 import type { Card } from "@/lib/learning";
 import { BEAR, STAGE1_LINES } from "@/lib/lines";
-import type { Incident } from "@/lib/incidents";
-import { OFFICE } from "@/lib/places";
+import { VILLAGE_STREET, type Incident } from "@/lib/incidents";
 import { Bubble, Progress, SubmitButton } from "./parts";
 import { sfx } from "@/lib/sound";
 import Ico from "@/components/Ico";
@@ -91,7 +90,7 @@ export default function Stage1Cards({
     setT(stacked.includes(i) ? cards[i].word.length + cards[i].meaning.length + cards[i].example.length : 0); // 이미 적은 장은 바로 보임
   };
 
-  if (!opened) return <IncidentScene incident={incident} img={OFFICE.img} onNext={() => setOpened(true)} />;
+  if (!opened) return <IncidentScene incident={incident} img={VILLAGE_STREET} onNext={() => setOpened(true)} />;
 
   return (
     <section>

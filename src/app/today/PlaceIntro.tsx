@@ -8,7 +8,7 @@ import type { Place } from "@/lib/places";
 import { phrases } from "@/components/Phrases";
 import { Bubble } from "./parts";
 import IncidentScene from "./IncidentScene";
-import type { Incident } from "@/lib/incidents";
+import { VILLAGE_STREET, type Incident } from "@/lib/incidents";
 
 /**
  * 도착 장면: 마을 장소에 가서 이상한 일을 발견 → 깡깡단 등장 → 버튼 누르면 문제 시작.
@@ -40,7 +40,7 @@ export default function PlaceIntro({
 
   if (phase === "go") return <>{children}</>;
   if (phase === "incident")
-    return <IncidentScene incident={incident} img={place.img} actor={agent} onNext={() => setPhase("arrive")} />;
+    return <IncidentScene incident={incident} img={VILLAGE_STREET} actor={agent} onNext={() => setPhase("arrive")} />;
 
   return (
     <section className="place-intro">
