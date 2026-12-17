@@ -8,7 +8,8 @@ import { phrases } from "@/components/Phrases";
 export function Portrait({ img, name, size = 112 }: { img: string; name: string; size?: number }) {
   return (
     <span className="relative block shrink-0" style={{ width: size, height: size }}>
-      <Image src={img} alt={name} fill sizes={`${size * 2}px`} className="object-contain" />
+      {/* 흰 캐릭터(별햄이)도 크림색 바탕에서 또렷하게: 아주 옅은 그림자 */}
+      <Image src={img} alt={name} fill sizes={`${size * 2}px`} className="object-contain drop-shadow-[0_2px_3px_rgba(80,60,30,0.28)]" />
     </span>
   );
 }

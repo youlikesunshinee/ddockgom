@@ -8,8 +8,10 @@ export type Form = "robot" | "half" | "animal";
 export type Speaker = { name: string; face: string; img: string };
 export type StageLines = Speaker & { enter: string; correct: string; wrong: string };
 
+// 말풍선에서는 둘이 따로 나와서: 머리 위 별햄이를 뺀 똑곰이, 아래까지 그린 별햄이 (그림 목록.md)
+// 둘이 함께 있는 원래 그림 bear.png 는 수사 완료 축하 화면에서 씀
 export const BEAR: Speaker = { name: "똑곰이", face: "🐻", img: "/art/bear.png" };
-export const HAM: Speaker = { name: "별햄이", face: "🐹", img: "/art/hamster.png" };
+export const HAM: Speaker = { name: "별햄이", face: "🐹", img: "/art/hamster-full.png" };
 
 // 요원 그림 파일 이름 앞부분 (예: cat-robot.png, cat-half.png, cat-animal.png)
 const ART: Record<2 | 3 | 4 | 5, string> = { 2: "cat", 3: "rabbit", 4: "dog", 5: "sparrow" };
