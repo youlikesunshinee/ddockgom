@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useFormStatus } from "react-dom";
+import { phrases } from "@/components/Phrases";
 
 /** 캐릭터 그림 (크림색 바탕 그림도 어울리게 종이색 동그라미 안에) */
 export function Portrait({ img, name, size = 80 }: { img: string; name: string; size?: number }) {
@@ -39,8 +40,8 @@ export function Bubble({
         <Portrait img={img} name={name} />
         <span className="mt-1 text-sm font-bold text-ink-soft">{name}</span>
       </div>
-      {/* 두 줄이 되면 줄 길이를 비슷하게 나누고(balance) 가운데로 */}
-      <p className={`bubble-text flex-1 rounded-2xl border-2 px-5 py-3 text-center text-lg text-balance ${toneClass}`}>{children}</p>
+      {/* 캐릭터 대사는 왼쪽 정렬. 긴 글은 문장·쉼표에서 먼저 나누고 줄 길이를 비슷하게 */}
+      <p className={`bubble-text flex-1 rounded-2xl border-2 px-5 py-3 text-left text-lg text-balance ${toneClass}`}>{phrases(children)}</p>
     </div>
   );
 }

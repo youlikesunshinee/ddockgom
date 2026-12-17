@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { finishStory } from "@/app/actions/story";
 import { SubmitButton } from "@/app/today/parts";
+import { phrases } from "@/components/Phrases";
 
 type Line = { who?: string; text: string };
 
@@ -75,9 +76,10 @@ export default function StoryPages({ nickname }: { nickname: string }) {
       {/* 말풍선과 같은 대사 글꼴, 줄 길이 비슷하게 가운데로 */}
       <section className="bubble-text mt-6 flex flex-col gap-3 rounded-3xl bg-card px-6 py-6 text-center text-xl leading-relaxed">
         {p.lines.map((l, k) => (
-          <p key={k} className="text-balance">
+          // 캐릭터 대사는 왼쪽, 해설은 가운데
+          <p key={k} className={l.who ? "text-left" : "text-center"}>
             {l.who && <b className="mr-2 text-coat">{l.who}</b>}
-            {l.who ? `"${l.text}"` : l.text}
+            {phrases(l.who ? `"${l.text}"` : l.text)}
           </p>
         ))}
       </section>
