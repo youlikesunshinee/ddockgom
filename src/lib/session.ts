@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
@@ -15,10 +16,21 @@ type TeacherSession = { role: "teacher" };
 
 function key() {
   const secret = process.env.SESSION_SECRET;
-  if (!secret || secret.length < 32) {
-    throw new Error("SESSION_SECRET 환경변수(32자 이상)가 필요해요.");
+  if (secret && secret.length >= 32) return new TextEncoder().encode(secret);
+  // SESSION_SECRET 을 안 넣었으면: 저장소 연결 비밀값(남에게 안 보이는 값)에서 열쇠를 만들어 씀
+  const base = process.env.REDIS_URL || process.env.KV_REST_API_TOKEN || process.env.SUPABASE_SECRET_KEY;
+  if (base) return new Uint8Array(createHash("sha256").update(`ddockgom-session:${base}`).digest());
+  throw new Error("SESSION_SECRET 환경변수(32자 이상)가 필요해요.");
+}
+
+/** 점검용: 로그인 열쇠를 만들 수 있는지 */
+export function sessionKeyReady() {
+  try {
+    key();
+    return true;
+  } catch {
+    return false;
   }
-  return new TextEncoder().encode(secret);
 }
 
 async function sign(payload: StudentSession | TeacherSession, maxAge: number) {

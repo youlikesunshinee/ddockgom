@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sessionKeyReady } from "@/lib/session";
 import { store } from "@/lib/store";
 
 // 배포 사이트 상태 점검: 설정이 있는지(값은 안 보여 줌)와 저장소 읽기가 되는지만 알려 줌
@@ -14,6 +15,7 @@ export async function GET() {
     REDIS_URL: has("REDIS_URL") ? "있음" : "없음",
     SUPABASE_URL: has("SUPABASE_URL") ? "있음" : "없음",
   };
+  out.login_key = sessionKeyReady() ? "ok" : "없음 (로그인 안 됨)";
   try {
     const s = store();
     out.store = s.kind;

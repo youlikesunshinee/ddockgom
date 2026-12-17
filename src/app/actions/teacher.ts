@@ -13,7 +13,8 @@ const sha = (s: string) => createHash("sha256").update(s, "utf8").digest();
 
 export async function loginTeacher(_prev: FormMsg, form: FormData): Promise<FormMsg> {
   const expected = process.env.TEACHER_PASSWORD;
-  if (!expected) return { error: ".env.local 에 TEACHER_PASSWORD 를 먼저 정해 주세요." };
+  if (!expected)
+    return { error: "교사 비밀번호가 아직 없어요. 버셀 Settings → Environment Variables 에 TEACHER_PASSWORD 를 넣고 다시 배포해 주세요." };
   const given = String(form.get("password") ?? "");
   // 비교 시간이 같도록 해시끼리 비교
   if (!timingSafeEqual(sha(given), sha(expected))) {
