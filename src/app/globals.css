@@ -84,7 +84,7 @@ body {
   src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/ONE-Mobile-POP.woff") format("woff");
   font-display: swap;
 }
-.bubble-text { font-family: "ONE-Mobile-POP", "Malgun Gothic", sans-serif; letter-spacing: 0.01em; }
+.bubble-text { font-family: "ONE-Mobile-POP", "Malgun Gothic", sans-serif; letter-spacing: 0.05em; }
 
 /* 긴 글 줄바꿈: 문장·쉼표 덩어리에서 먼저, 그다음 줄 길이 비슷하게 (components/Phrases.tsx) */
 .phrase { display: inline-block; max-width: 100%; text-wrap: balance; }
