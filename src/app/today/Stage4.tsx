@@ -106,7 +106,7 @@ export default function Stage4({
       {pending && (
         <div className="mt-5" role="status">
           <Bubble img={BEAR.img} name={BEAR.name}>
-            똑똑이가 문장을 읽는 중이에요 (조금만 기다려요)…
+            똑곰이가 문장을 읽는 중이에요 (조금만 기다려요)…
           </Bubble>
         </div>
       )}
