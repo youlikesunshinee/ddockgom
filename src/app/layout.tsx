@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hi_Melody, Jua } from "next/font/google";
+import { Gowun_Dodum, Hi_Melody, Jua } from "next/font/google";
 import "./globals.css";
 import Music from "@/components/Music";
 
@@ -7,6 +7,8 @@ import Music from "@/components/Music";
 const jua = Jua({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-jua" });
 // 학생 별명용 손글씨 글꼴 (선생님이 고른 8번 하이멜로디)
 const nickFont = Hi_Melody({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-nick" });
+// 수사 수첩 단어 글꼴 (선생님이 고른 12번 고운돋움)
+const noteFont = Gowun_Dodum({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-note" });
 
 export const metadata: Metadata = {
   title: "똑똑아침말",
@@ -32,7 +34,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${jua.variable} ${nickFont.variable} h-full antialiased`}>
+    <html lang="ko" className={`${jua.variable} ${nickFont.variable} ${noteFont.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         {children}
         {/* 시작 화면·시작 이야기 배경음악 (첫 터치부터, 오른쪽 위 버튼으로 끄기) */}

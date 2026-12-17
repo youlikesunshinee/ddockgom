@@ -155,6 +155,10 @@ body {
 .book-slot { display: flex; align-items: baseline; border-bottom: 1.5px solid #e2d6bf; min-height: 2.1rem; padding: 0 0.25rem; border-radius: 0.4rem; }
 .book-slot-now { background: rgba(255, 216, 77, 0.22); }
 .book-slot-word { white-space: nowrap; font-family: var(--font-nick), var(--font-jua), sans-serif; font-size: 1.55rem; color: var(--ink); -webkit-text-stroke: 0.03em currentColor; animation: dd-stack 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+/* 수사 수첩 (today/Notebook.tsx): 학년·주차는 주아, 단어는 고운돋움 (선생님이 고름) */
+.notebook-title { font-family: var(--font-jua), sans-serif; color: var(--coat); letter-spacing: 0.02em; }
+.notebook-word { font-family: var(--font-note), sans-serif; color: var(--ink); letter-spacing: 0.01em; -webkit-text-stroke: 0.02em currentColor; paint-order: stroke fill; }
+.notebook-check { color: var(--coat); font-family: var(--font-jua), sans-serif; -webkit-text-stroke: 0; }
 @keyframes dd-scribble { from { transform: translate(0, 0) rotate(-8deg); } to { transform: translate(2px, -2px) rotate(6deg); } }
 @keyframes dd-stack { 0% { transform: translateY(-34px) scale(1.4) rotate(-6deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .book-pencil, .book-slot-word { animation: none; } }
