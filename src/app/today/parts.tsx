@@ -36,7 +36,7 @@ export function Bubble({
     <div className="flex items-start gap-6" role="status">
       <div className="flex w-28 shrink-0 flex-col items-center">
         <Portrait img={img} name={name} />
-        <span className="-mt-1 text-sm font-bold text-ink-soft">{name}</span>
+        <span className="mt-1 text-sm font-bold text-ink-soft">{name}</span>
       </div>
       {/* 말풍선 가운데를 캐릭터 그림 가운데(112px 높이)에 맞춤 */}
       <div className="flex min-h-28 flex-1 items-center">
