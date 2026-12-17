@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Jua } from "next/font/google";
+import { Hi_Melody, Jua } from "next/font/google";
 import "./globals.css";
 import Music from "@/components/Music";
 
 // 제목용 둥근 손글씨 느낌 글꼴 (무료, 구글 폰트). 한글은 필요한 글자 조각만 받아 옴
 const jua = Jua({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-jua" });
+// 학생 별명용 손글씨 글꼴 (선생님이 고른 8번 하이멜로디)
+const nickFont = Hi_Melody({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-nick" });
 
 export const metadata: Metadata = {
   title: "똑똑아침말",
@@ -30,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${jua.variable} h-full antialiased`}>
+    <html lang="ko" className={`${jua.variable} ${nickFont.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         {children}
         {/* 시작 화면·시작 이야기 배경음악 (첫 터치부터, 오른쪽 위 버튼으로 끄기) */}

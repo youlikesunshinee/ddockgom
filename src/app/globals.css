@@ -86,12 +86,19 @@ body {
 }
 .bubble-text { font-family: "ONE-Mobile-POP", "Malgun Gothic", sans-serif; letter-spacing: 0.05em; }
 
-/* 학생 별명: 제목 글꼴(주아) + 파란 코트색으로 눈에 띄게 */
-.nick { font-family: var(--font-jua), sans-serif; color: var(--coat); font-size: 1.12em; letter-spacing: 0.03em; }
+/* 학생 별명: 하이멜로디 손글씨 + 파란 코트색. 글꼴이 가늘어서 테두리로 굵게 */
+.nick {
+  font-family: var(--font-nick), var(--font-jua), sans-serif;
+  color: var(--coat);
+  font-size: 1.5em;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  -webkit-text-stroke: 0.07em currentColor;
+  paint-order: stroke fill;
+}
 
 /* 수사 완료 축하 (today/Celebrate.tsx) */
 .celebrate-hop { animation: dd-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both, dd-hop 1.4s ease-in-out 0.6s infinite; transform-origin: 50% 100%; }
-.celebrate-hop-late { animation-delay: 0.2s, 0.9s; }
 .celebrate-bit { animation: dd-twinkle 1.8s ease-in-out infinite; }
 @keyframes dd-pop { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes dd-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.05, 0.95); } 40% { transform: translateY(-14px) scale(0.97, 1.03); } 65% { transform: translateY(0) scale(1.03, 0.97); } }
