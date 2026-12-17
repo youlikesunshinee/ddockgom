@@ -45,7 +45,7 @@ export default async function LoginPage() {
             ))}
           </h1>
           <p className="mt-1 rounded-full bg-paper/90 px-5 py-1 text-lg font-bold text-ink">
-            오늘도 단어 단서를 찾으러 가 볼까요?
+            오늘도 단어 단서를 찾으러 가볼까요?
           </p>
         </header>
 

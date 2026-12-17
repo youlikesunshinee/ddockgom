@@ -80,7 +80,7 @@ export default async function OpengraphImage() {
               color: "#5b4636",
             }}
           >
-            오늘도 단어 단서를 찾으러 가 볼까요?
+            오늘도 단어 단서를 찾으러 가볼까요?
           </div>
         </div>
       </div>
