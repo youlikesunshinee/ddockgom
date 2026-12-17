@@ -56,7 +56,7 @@ export default function StoryPages({ nickname }: { nickname: string }) {
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-6">
-      <p className="mb-3 text-center text-ink-soft" aria-live="polite">
+      <p className="bubble-text mb-3 text-center text-lg text-ink-soft" aria-live="polite">
         {i + 1} / {all.length} · {p.title}
       </p>
 
@@ -72,9 +72,10 @@ export default function StoryPages({ nickname }: { nickname: string }) {
         />
       </div>
 
-      <section className="mt-6 flex flex-col gap-3 rounded-3xl bg-card px-6 py-6 text-xl leading-relaxed">
+      {/* 말풍선과 같은 대사 글꼴, 줄 길이 비슷하게 가운데로 */}
+      <section className="bubble-text mt-6 flex flex-col gap-3 rounded-3xl bg-card px-6 py-6 text-center text-xl leading-relaxed">
         {p.lines.map((l, k) => (
-          <p key={k}>
+          <p key={k} className="text-balance">
             {l.who && <b className="mr-2 text-coat">{l.who}</b>}
             {l.who ? `"${l.text}"` : l.text}
           </p>
