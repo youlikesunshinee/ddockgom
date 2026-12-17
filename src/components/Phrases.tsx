@@ -10,6 +10,21 @@ const SENTENCE = /(?<=[.!?~…])\s+/;
 const CLAUSE = /(?<=,)\s+/;
 
 function split(text: string): ReactNode {
+  // 앞뒤 띄어쓰기는 덩어리 밖에 둠 (안에 두면 사라져서 "탐정은1학년"처럼 붙어 버림)
+  const lead = text.match(/^\s*/)![0];
+  const trail = text.slice(lead.length).match(/\s*$/)![0];
+  const body = text.slice(lead.length, text.length - trail.length);
+  if (!body) return text;
+  return (
+    <>
+      {lead && " "}
+      {splitBody(body)}
+      {trail && " "}
+    </>
+  );
+}
+
+function splitBody(text: string): ReactNode {
   const sentences = text.split(SENTENCE).filter(Boolean);
   return sentences.map((s, i) => {
     const clauses = s.split(CLAUSE).filter(Boolean);

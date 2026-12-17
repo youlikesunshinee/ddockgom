@@ -66,7 +66,7 @@ export default function CheckQuiz({ nickname, items }: { nickname: string; items
         <h1 className="mt-3 text-center text-3xl font-bold">실력 확인 끝!</h1>
         <div className="mt-6">
           <Bubble img={BEAR.img} name={BEAR.name} tone="good">
-            멋져! {nickname} 탐정은 <b>{result.assigned}학년 단어</b>부터 수사를 시작하자. 친구들을 되찾으러 가 볼까?
+            멋져! {nickname} 탐정은 <b>{result.assigned}학년 단어</b>부터 수사를 시작하자. 친구들을 되찾으러 가볼까?
           </Bubble>
         </div>
         <div className="mt-8 text-center">
