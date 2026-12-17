@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useActionState, useRef } from "react";
 import { studentAuth, type LoginState } from "@/app/actions/student-auth";
+import { Nick } from "@/components/Phrases";
 
 // 참조 시안의 출입증 색 (그림에서 뽑은 파랑)
 const PASS_BLUE = "#3a6199";
@@ -91,7 +92,10 @@ function LoginForm() {
           <input type="hidden" name="number" value={state.number} />
           <input type="hidden" name="nickname" value={state.nickname} />
           <p className="rounded-2xl bg-paper p-4 text-center">
-            <b>{state.nickname} 탐정</b>, 처음 왔네요!
+            <b>
+              <Nick>{state.nickname}</Nick> 탐정
+            </b>
+            , 처음 왔네요!
             <br />
             나만 아는 <b>숫자 4개</b>로 비밀번호를 정해요.
           </p>

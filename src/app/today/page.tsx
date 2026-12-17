@@ -24,6 +24,7 @@ import Stage4 from "./Stage4";
 import SceneCard from "./SceneCard";
 import Notebook from "./Notebook";
 import { Bubble, SubmitButton } from "./parts";
+import { Nick } from "@/components/Phrases";
 
 export const metadata = { title: "오늘의 수사 · 똑똑아침말" };
 
@@ -47,7 +48,9 @@ export default async function TodayPage() {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">
       <header className="mb-6 flex items-center justify-between gap-3 rounded-2xl bg-card px-5 py-3">
-        <span className="font-bold">🔎 {me.nickname} 탐정</span>
+        <span className="font-bold">
+          🔎 <Nick>{me.nickname}</Nick> 탐정
+        </span>
         <span className="flex items-center gap-4 text-ink-soft">
           {weekLabel}
           <Link href="/notebook" className="font-bold text-coat underline-offset-4 hover:underline">
@@ -88,7 +91,7 @@ async function Body({ me, today }: { me: CurrentStudent; today: Today }) {
     return (
       <Center>
         <Bubble img={BEAR.img} name={BEAR.name}>
-          안녕, {me.nickname} 탐정! 먼저 탐정 실력을 확인해야 해.
+          안녕, <Nick>{me.nickname}</Nick> 탐정! 먼저 탐정 실력을 확인해야 해.
         </Bubble>
       </Center>
     );

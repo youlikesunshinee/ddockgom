@@ -1,4 +1,16 @@
 import { Children, Fragment, isValidElement, type ReactNode } from "react";
+import { NICK_MARK } from "@/lib/nick";
+
+/** 학생 별명: 다른 글꼴·색으로 눈에 띄게 */
+export function Nick({ children }: { children: ReactNode }) {
+  return <span className="nick">{children}</span>;
+}
+
+/** markNick() 으로 표시해 둔 별명만 <Nick> 으로 바꿔 보여 줌 */
+function marked(text: string): ReactNode {
+  if (!text.includes(NICK_MARK)) return text;
+  return text.split(NICK_MARK).map((part, i) => (i % 2 ? <Nick key={i}>{part}</Nick> : part || null));
+}
 
 // 긴 글 줄바꿈 규칙
 //  1) 문장 끝(. ! ? ~ …)에서 먼저 나눔  2) 그래도 길면 쉼표에서 나눔
@@ -33,11 +45,11 @@ function splitBody(text: string): ReactNode {
         {i > 0 && " "}
         <span className="phrase">
           {clauses.length === 1
-            ? s
+            ? marked(s)
             : clauses.map((c, k) => (
                 <Fragment key={k}>
                   {k > 0 && " "}
-                  <span className="phrase">{c}</span>
+                  <span className="phrase">{marked(c)}</span>
                 </Fragment>
               ))}
         </span>

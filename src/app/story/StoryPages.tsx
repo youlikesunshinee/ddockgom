@@ -5,6 +5,7 @@ import { useState } from "react";
 import { finishStory } from "@/app/actions/story";
 import { SubmitButton } from "@/app/today/parts";
 import { phrases } from "@/components/Phrases";
+import { markNick } from "@/lib/nick";
 
 type Line = { who?: string; text: string };
 
@@ -58,7 +59,7 @@ function pages(nick: string): { title: string; lines: Line[] }[] {
         { text: "똑곰이는 모자를 고쳐 쓰고 돋보기를 꼭 쥐었어요." },
         {
           who: "똑곰이",
-          text: `친구들을 되찾으려면 단어 단서가 필요해. ${nick} 탐정, 나랑 같이 찾아 줄래?`,
+          text: `친구들을 되찾으려면 단어 단서가 필요해. ${markNick(nick)} 탐정, 나랑 같이 찾아 줄래?`,
         },
       ],
     },

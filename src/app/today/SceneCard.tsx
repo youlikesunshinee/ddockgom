@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { phrases } from "@/components/Phrases";
+import { markNick } from "@/lib/nick";
 import { SubmitButton } from "./parts";
 
 type Line = { readonly who?: string; readonly text: string };
@@ -29,7 +30,7 @@ export default function SceneCard({
       {/* 시작 이야기와 같은 대사 글꼴, 문장·쉼표에서 먼저 줄바꿈 후 길이 맞춤 */}
       <div className="bubble-text mt-6 flex flex-col gap-3 rounded-3xl bg-card px-6 py-6 text-center text-xl leading-relaxed">
         {lines.map((l, k) => {
-          const text = l.text.replaceAll("{nick}", nick);
+          const text = l.text.replaceAll("{nick}", markNick(nick));
           return (
             <p key={k} className={l.who ? "text-left" : "text-center"}>
               {l.who && <b className="mr-2 text-coat">{l.who}</b>}

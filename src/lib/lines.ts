@@ -1,6 +1,8 @@
 // 요원 대사표 (PRD 7.6). AI 가 아니라 앱이 정해진 문구를 그대로 보여 줍니다.
 // 그림은 public/art/ (선생님이 그린 그림을 영어 파일 이름으로 복사).
 
+import { markNick } from "./nick";
+
 export type Form = "robot" | "half" | "animal";
 /** img: public/art 안 그림 경로. face: 그림을 못 불러올 때 대신 쓸 이모지 */
 export type Speaker = { name: string; face: string; img: string };
@@ -66,9 +68,9 @@ export function stageLines(stage: 2 | 3 | 4 | 5, form: Form): StageLines {
 
 /** 1단계(월) 똑곰이 수사 파일 */
 export const STAGE1_LINES = {
-  enter: (nick: string) => `${nick} 탐정, 이번 주 수사 파일이야. 단어 단서 8개를 하나씩 살펴보자!`,
+  enter: (nick: string) => `${markNick(nick)} 탐정, 이번 주 수사 파일이야. 단어 단서 8개를 하나씩 살펴보자!`,
   review: (nick: string) =>
-    `${nick} 탐정, 이번 주는 복습 주간이야! 많이 헷갈렸던 단어 8개를 다시 수사하자. 이번엔 꼭 잡을 수 있어!`,
+    `${markNick(nick)} 탐정, 이번 주는 복습 주간이야! 많이 헷갈렸던 단어 8개를 다시 수사하자. 이번엔 꼭 잡을 수 있어!`,
   last: "마지막 단서야. 다 읽었으면 수사 파일을 덮자!",
 };
 

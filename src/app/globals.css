@@ -86,6 +86,9 @@ body {
 }
 .bubble-text { font-family: "ONE-Mobile-POP", "Malgun Gothic", sans-serif; letter-spacing: 0.05em; }
 
+/* 학생 별명: 제목 글꼴(주아) + 파란 코트색으로 눈에 띄게 */
+.nick { font-family: var(--font-jua), sans-serif; color: var(--coat); font-size: 1.12em; letter-spacing: 0.03em; }
+
 /* 긴 글 줄바꿈: 문장·쉼표 덩어리에서 먼저, 그다음 줄 길이 비슷하게 (components/Phrases.tsx) */
 .phrase { display: inline-block; max-width: 100%; text-wrap: balance; }
 /* 한글은 낱말 중간에서 자르지 않고 띄어쓰기에서만 */

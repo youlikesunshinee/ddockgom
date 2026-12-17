@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Nick } from "@/components/Phrases";
 import { useState, useTransition } from "react";
 import { submitDiagnosis, type DiagAnswer, type DiagResult } from "@/app/actions/diagnosis";
 import type { DiagItem } from "@/lib/diagnosis";
@@ -41,7 +42,7 @@ export default function CheckQuiz({ nickname, items }: { nickname: string; items
     return (
       <Shell>
         <Bubble img={BEAR.img} name={BEAR.name}>
-          {nickname} 탐정, 수사를 시작하기 전에 탐정 실력을 확인해 볼게. 단어를 보고 알맞은 뜻을 골라 줘. 모두 30문제야.
+          <Nick>{nickname}</Nick> 탐정, 수사를 시작하기 전에 탐정 실력을 확인해 볼게. 단어를 보고 알맞은 뜻을 골라 줘. 모두 30문제야.
         </Bubble>
         <div className="mt-4">
           <Bubble img={HAM.img} name={HAM.name} tone="hint">
@@ -66,7 +67,7 @@ export default function CheckQuiz({ nickname, items }: { nickname: string; items
         <h1 className="mt-3 text-center text-3xl font-bold">실력 확인 끝!</h1>
         <div className="mt-6">
           <Bubble img={BEAR.img} name={BEAR.name} tone="good">
-            멋져! {nickname} 탐정은 <b>{result.assigned}학년 단어</b>부터 수사를 시작하자. 친구들을 되찾으러 가볼까?
+            멋져! <Nick>{nickname}</Nick> 탐정은 <b>{result.assigned}학년 단어</b>부터 수사를 시작하자. 친구들을 되찾으러 가볼까?
           </Bubble>
         </div>
         <div className="mt-8 text-center">
