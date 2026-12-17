@@ -118,7 +118,7 @@ export function cheer(correct: number | null, total: number | null) {
   if (correct == null || !total) return "오늘 단서를 모두 챙겼어요. 내일 또 만나요!";
   const r = correct / total;
   if (r === 1) return "한 번에 다 맞혔어요! 깡깡단이 깜짝 놀랐을 거예요.";
-  if (r >= 0.75) return "아주 잘했어요! 헷갈린 단어는 금요일에 다시 만나요.";
+  if (r >= 0.75) return "아주 잘했어요! 헷갈린 단어는 5단계에서 다시 만나요.";
   if (r >= 0.5) return "끝까지 해낸 게 멋져요. 힌트로 찾은 단어도 다 단서가 돼요.";
   return "어려운 단어가 많았죠? 끝까지 푼 것만으로도 탐정 실력이 늘었어요!";
 }

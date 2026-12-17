@@ -74,6 +74,15 @@ export async function markScene(key: string) {
   redirect("/today");
 }
 
+/** 오늘 단계를 마친 뒤 바로 다음 단계(또는 다음 주 수사)를 이어서 하기 */
+export async function continueNext() {
+  const me = await requireStudent();
+  const set = await store().latestWeeklySet(me.id);
+  if (set && set.last_done_date === todayKST()) await store().setWeeklySetDay(set.id, null);
+  revalidatePath("/today");
+  redirect("/today");
+}
+
 // ── 개발용 (배포에서는 막힘) ──
 function devOnly() {
   if (process.env.NODE_ENV === "production") throw new Error("개발 중에만 쓸 수 있어요.");

@@ -16,7 +16,7 @@ import {
 } from "@/lib/learning";
 import { isSituationTask } from "@/lib/feedback";
 import { BEAR, cheer, formFor, SCENES, STAGE1_LINES, STAGE_NAMES, stageLines } from "@/lib/lines";
-import { completeStage, devJump, devNextDay, markScene } from "@/app/actions/learning";
+import { completeStage, continueNext, devJump, devNextDay, markScene } from "@/app/actions/learning";
 import { logoutStudent } from "@/app/actions/student-auth";
 import Stage1Cards from "./Stage1Cards";
 import Quiz from "./Quiz";
@@ -150,9 +150,17 @@ async function Body({ me, today }: { me: CurrentStudent; today: Today }) {
                   : me.currentGrade !== set.grade
                     ? `이제 ${me.currentGrade}학년 단어에 도전해요!`
                     : "이번 주 수사를 모두 마쳤어요! 되찾은 단어를 수사 수첩에 적었어요."
-                : `다음에는 ${stage + 1}단계가 기다려요.`}
+                : `다음은 ${stage + 1}단계! 지금 바로 이어서 해도 좋아요.`}
             </Bubble>
           </div>
+          {/* 하루 한 단계로 끝나지 않게: 바로 다음 단계(주를 다 마쳤으면 다음 주)로 */}
+          <form action={continueNext} className="mt-6">
+            <SubmitButton className="btn btn-primary">
+              <Ico i={weekDone ? "🗺️" : "🔍"} after>
+                {weekDone ? "다음 주 수사 시작하기" : `${stage + 1}단계 수사 계속하기`}
+              </Ico>
+            </SubmitButton>
+          </form>
         </Center>
         {weekDone && (
           <Notebook title={set.is_review_week ? `${set.grade}학년 복습 주간` : `${set.grade}학년 ${set.week_no}주차`} words={words} />
