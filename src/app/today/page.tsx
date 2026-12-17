@@ -29,6 +29,7 @@ import Celebrate from "./Celebrate";
 import Backdrop from "@/components/Backdrop";
 import { placeFor } from "@/lib/places";
 import PlaceIntro from "./PlaceIntro";
+import { incidentFor } from "@/lib/incidents";
 import Ico, { IcoTile } from "@/components/Ico";
 import SoundToggle from "@/components/SoundToggle";
 
@@ -191,7 +192,7 @@ async function Body({ me, today }: { me: CurrentStudent; today: Today }) {
 
   if (stage === 1) {
     const intro = set.is_review_week ? STAGE1_LINES.review(me.nickname) : STAGE1_LINES.enter(me.nickname);
-    return <Stage1Cards setId={set.id} cards={await buildCards(set)} intro={intro} />;
+    return <Stage1Cards setId={set.id} cards={await buildCards(set)} intro={intro} incident={incidentFor(1, form)} />;
   }
 
   const place = placeFor(stage, set.week_no);
@@ -203,7 +204,7 @@ async function Body({ me, today }: { me: CurrentStudent; today: Today }) {
     ]);
     const lines = stageLines(stage, form);
     return (
-      <PlaceIntro key={`${set.id}-${stage}-intro`} place={place} agent={lines} show={recs.length === 0}>
+      <PlaceIntro key={`${set.id}-${stage}-intro`} place={place} agent={lines} incident={incidentFor(stage, form)} show={recs.length === 0}>
         <Quiz
           key={`${set.id}-${stage}`}
           setId={set.id}
@@ -220,7 +221,7 @@ async function Body({ me, today }: { me: CurrentStudent; today: Today }) {
     const [words, rec] = await Promise.all([stage4Words(set), store().getSentenceRecord(set.id)]);
     const lines = stageLines(4, form);
     return (
-      <PlaceIntro key={`${set.id}-4-intro`} place={place} agent={lines} show={!rec?.attempts?.length}>
+      <PlaceIntro key={`${set.id}-4-intro`} place={place} agent={lines} incident={incidentFor(stage, form)} show={!rec?.attempts?.length}>
         <Stage4
           key={set.id}
           setId={set.id}
@@ -259,7 +260,7 @@ async function Body({ me, today }: { me: CurrentStudent; today: Today }) {
   }
   const [items, recs] = await Promise.all([buildStage5(set, nos), store().listLearningRecords(set.id, 5)]);
   return (
-    <PlaceIntro key={`${set.id}-5-intro`} place={place} agent={lines} show={recs.length === 0}>
+    <PlaceIntro key={`${set.id}-5-intro`} place={place} agent={lines} incident={incidentFor(stage, form)} show={recs.length === 0}>
       <Quiz
         key={`${set.id}-5`}
         setId={set.id}

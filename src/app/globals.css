@@ -111,6 +111,101 @@ body {
 @keyframes dd-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .place-agent, .place-agent-line { animation: none; } }
 
+/* 1단계 수사 파일: 줄 쳐진 공책에 한 단어씩 적힘 (today/Stage1Cards.tsx) */
+.book {
+  position: relative;
+  border-radius: 1.5rem;
+  background: #8a5a35; /* 공책 표지 */
+  padding: 10px 10px 12px 34px;
+  box-shadow: 0 6px 0 #6b4428, 0 10px 24px rgba(60, 40, 20, 0.18);
+  cursor: default;
+}
+/* 스프링 고리 */
+.book::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 22px;
+  bottom: 22px;
+  width: 14px;
+  background: radial-gradient(circle at 50% 50%, #e9e2d4 0 4px, #9b9488 4.5px 6px, transparent 6.5px) 0 0 / 14px 30px repeat-y;
+}
+.book-page {
+  position: relative;
+  min-height: 26rem;
+  border-radius: 1rem;
+  padding: 1.4rem 1.6rem 1.4rem 2.6rem;
+  background:
+    linear-gradient(90deg, transparent 1.7rem, rgba(220, 110, 100, 0.45) 1.7rem, rgba(220, 110, 100, 0.45) calc(1.7rem + 2px), transparent calc(1.7rem + 2px)),
+    repeating-linear-gradient(180deg, #fffdf6 0 2.35rem, #e8dfcc 2.35rem calc(2.35rem + 1px));
+}
+.book-word {
+  min-height: 1.2em;
+  font-family: var(--font-nick), var(--font-jua), sans-serif;
+  font-size: 3.2rem;
+  line-height: 1.15;
+  color: var(--coat);
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 0.035em currentColor;
+  paint-order: stroke fill;
+}
+.book-line { min-height: 1.6em; line-height: 1.7; }
+.book-pencil { display: inline-block; margin-left: 2px; font-size: 0.8em; animation: dd-scribble 0.25s ease-in-out infinite alternate; }
+.book-word .book-pencil { -webkit-text-stroke: 0; font-size: 0.6em; vertical-align: 0.4em; }
+.book-slot { display: flex; align-items: baseline; border-bottom: 1.5px solid #e2d6bf; min-height: 2.1rem; padding: 0 0.25rem; border-radius: 0.4rem; }
+.book-slot-now { background: rgba(255, 216, 77, 0.22); }
+.book-slot-word { white-space: nowrap; font-family: var(--font-nick), var(--font-jua), sans-serif; font-size: 1.55rem; color: var(--ink); -webkit-text-stroke: 0.03em currentColor; animation: dd-stack 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes dd-scribble { from { transform: translate(0, 0) rotate(-8deg); } to { transform: translate(2px, -2px) rotate(6deg); } }
+@keyframes dd-stack { 0% { transform: translateY(-34px) scale(1.4) rotate(-6deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .book-pencil, .book-slot-word { animation: none; } }
+
+/* 우당탕 사건 (today/IncidentScene.tsx) */
+.incident-stage { animation: dd-shake 0.55s ease-in-out 0.15s both; }
+.incident-bg { filter: saturate(0.7) brightness(0.8); animation: dd-flash 0.5s ease-out 0.15s both; }
+.incident-boom span {
+  font-family: var(--font-jua), sans-serif;
+  font-size: clamp(3rem, 11vw, 6rem);
+  color: #ffd84d;
+  -webkit-text-stroke: 0.12em #3b2a1a;
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0 #3b2a1a;
+  letter-spacing: 0.02em;
+  display: inline-block;
+  animation: dd-boom 0.7s cubic-bezier(0.2, 1.8, 0.4, 1) 0.2s both;
+}
+.incident-actor { animation: dd-zip 1.5s cubic-bezier(0.5, 0, 0.7, 1) 0.5s both; }
+.incident-dust { position: absolute; bottom: 4%; width: 22%; aspect-ratio: 1; border-radius: 9999px; background: radial-gradient(circle, rgba(255, 247, 230, 0.95), rgba(240, 220, 190, 0)); animation: dd-dust 1.1s ease-out both; }
+.incident-dust-0 { left: 8%; animation-delay: 0.2s; }
+.incident-dust-1 { left: 28%; animation-delay: 0.3s; }
+.incident-dust-2 { left: 48%; animation-delay: 0.25s; }
+.incident-dust-3 { left: 66%; animation-delay: 0.38s; }
+.incident-dust-4 { left: 82%; animation-delay: 0.3s; }
+.incident-bit { position: absolute; left: 47%; top: 45%; font-family: var(--font-jua), sans-serif; font-size: clamp(1.4rem, 4vw, 2.4rem); color: #fff; -webkit-text-stroke: 0.1em #3b2a1a; paint-order: stroke fill; animation: dd-scatter 1.1s cubic-bezier(0.2, 0.8, 0.4, 1) 0.25s both; }
+.incident-bit-0 { --tx: -36vw; --ty: -14vw; --r: -40deg; }
+.incident-bit-1 { --tx: -20vw; --ty: 12vw; --r: 25deg; }
+.incident-bit-2 { --tx: 28vw; --ty: -16vw; --r: 50deg; }
+.incident-bit-3 { --tx: 34vw; --ty: 10vw; --r: -30deg; }
+.incident-bit-4 { --tx: 4vw; --ty: -20vw; --r: 15deg; }
+.incident-text { animation: dd-fade 0.4s ease-out 1.1s both; }
+.incident-next { animation: dd-fade 0.4s ease-out 1.6s both; }
+@keyframes dd-shake {
+  0%, 100% { transform: none; }
+  15% { transform: translate(-10px, 4px) rotate(-1deg); }
+  30% { transform: translate(9px, -5px) rotate(1deg); }
+  45% { transform: translate(-7px, 3px) rotate(-0.6deg); }
+  60% { transform: translate(6px, -2px) rotate(0.5deg); }
+  80% { transform: translate(-3px, 1px); }
+}
+@keyframes dd-flash { from { filter: brightness(2.2) saturate(0.3); } to { filter: saturate(0.7) brightness(0.8); } }
+@keyframes dd-boom { 0% { transform: scale(0.2) rotate(-14deg); opacity: 0; } 60% { transform: scale(1.15) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(-5deg); opacity: 1; } }
+@keyframes dd-zip { 0% { transform: translateX(-100%) rotate(-8deg); } 45% { transform: translateX(150%) translateY(-6%) rotate(6deg); } 100% { transform: translateX(450%) translateY(-30%) rotate(14deg); } }
+@keyframes dd-dust { 0% { transform: scale(0.2); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.6) translateY(-30%); opacity: 0; } }
+@keyframes dd-scatter { 0% { transform: translate(0, 0) scale(0.3) rotate(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--r)); opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) {
+  .incident-stage, .incident-bg, .incident-boom span, .incident-actor, .incident-dust, .incident-bit, .incident-text, .incident-next { animation: none; }
+  .incident-actor, .incident-dust { display: none; }
+}
+
 /* 긴 글 줄바꿈: 문장·쉼표 덩어리에서 먼저, 그다음 줄 길이 비슷하게 (components/Phrases.tsx) */
 .phrase { display: inline-block; max-width: 100%; text-wrap: balance; }
 /* 한글은 낱말 중간에서 자르지 않고 띄어쓰기에서만 */

@@ -72,7 +72,41 @@ function swish(c: AudioContext, at: number, len = 0.18, vol = 0.5) {
   src.start(at);
 }
 
+/** 쿵/와장창 같은 짧은 잡음 덩어리 (낮게 깔리면 쿵, 높으면 와장창) */
+function thud(c: AudioContext, at: number, len: number, freq: number, vol: number) {
+  const buf = c.createBuffer(1, Math.floor(c.sampleRate * len), c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * (1 - k / d.length) ** 2;
+  const src = c.createBufferSource();
+  const lp = c.createBiquadFilter();
+  const g = c.createGain();
+  lp.type = "lowpass";
+  lp.frequency.value = freq;
+  g.gain.value = vol;
+  src.buffer = buf;
+  src.connect(lp).connect(g).connect(sfxBus!);
+  src.start(at);
+}
+
 const SOUNDS = {
+  /** 우당탕! 쿵-쿵-와장창 (사건 발생) */
+  crash(c: AudioContext, t: number) {
+    thud(c, t, 0.25, 260, 1.6);
+    beep(c, 40, t, 0.25, "sine", 0.9, 33);
+    thud(c, t + 0.16, 0.22, 420, 1.3);
+    beep(c, 45, t + 0.16, 0.2, "sine", 0.7, 36);
+    thud(c, t + 0.34, 0.5, 5200, 0.9);
+    [96, 91, 98, 93].forEach((m, i) => beep(c, m, t + 0.36 + i * 0.05, 0.12, "triangle", 0.18));
+  },
+  /** 연필로 사각사각 (짧게) */
+  write(c: AudioContext, t: number) {
+    swish(c, t, 0.05, 0.22);
+  },
+  /** 단어가 목록에 쏙 쌓일 때: 톡 */
+  stack(c: AudioContext, t: number) {
+    beep(c, 67, t, 0.1, "sine", 0.6, 79);
+    beep(c, 50, t, 0.12, "triangle", 0.4);
+  },
   /** 장소 도착: 두-둥! (살짝 수상한 낮은 두 음) */
   arrive(c: AudioContext, t: number) {
     beep(c, 45, t, 0.28, "triangle", 0.9);

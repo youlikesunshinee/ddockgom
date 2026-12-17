@@ -7,6 +7,8 @@ import Ico from "@/components/Ico";
 import type { Place } from "@/lib/places";
 import { phrases } from "@/components/Phrases";
 import { Bubble } from "./parts";
+import IncidentScene from "./IncidentScene";
+import type { Incident } from "@/lib/incidents";
 
 /**
  * 도착 장면: 마을 장소에 가서 이상한 일을 발견 → 깡깡단 등장 → 버튼 누르면 문제 시작.
@@ -15,24 +17,30 @@ import { Bubble } from "./parts";
 export default function PlaceIntro({
   place,
   agent,
+  incident,
   show,
   children,
 }: {
   place: Place;
   agent: { name: string; img: string; enter: string };
+  /** 장소에 가기 전 우당탕 사건 */
+  incident: Incident;
   show: boolean;
   children: React.ReactNode;
 }) {
-  const [started, setStarted] = useState(!show);
+  // 사건 → 장소 도착 → 문제
+  const [phase, setPhase] = useState<"incident" | "arrive" | "go">(show ? "incident" : "go");
 
   // 도착하면 두-둥, 깡깡단이 나타날 때(그림 애니메이션 0.9초) 뿅
   useEffect(() => {
-    if (started) return;
+    if (phase !== "arrive") return;
     sfx("arrive");
     sfx("pop", 0.95);
-  }, [started]);
+  }, [phase]);
 
-  if (started) return <>{children}</>;
+  if (phase === "go") return <>{children}</>;
+  if (phase === "incident")
+    return <IncidentScene incident={incident} img={place.img} actor={agent} onNext={() => setPhase("arrive")} />;
 
   return (
     <section className="place-intro">
@@ -51,7 +59,7 @@ export default function PlaceIntro({
         </Bubble>
       </div>
       <div className="mt-6 text-right">
-        <button className="btn" onClick={() => setStarted(true)}>
+        <button className="btn" onClick={() => setPhase("go")}>
           <Ico i="🔍">단서 찾으러 가기!</Ico>
         </button>
       </div>
