@@ -87,5 +87,11 @@ npm run dev
 ## 6. 배포 (Vercel, 무료)
 1. GitHub 에 이 폴더를 올립니다 (`.env.local`, `.local-data` 는 올라가지 않게 되어 있음).
 2. https://vercel.com 에서 GitHub 저장소를 **Import**.
-3. **Environment Variables** 에 `.env.local` 의 값들(`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SESSION_SECRET`, `TEACHER_PASSWORD`, `GEMINI_API_KEY`)을 넣고 **Deploy**.
-4. 태블릿 크롬에서 사이트를 열고 메뉴 → **홈 화면에 추가**.
+3. **Environment Variables** 에 `SESSION_SECRET`, `TEACHER_PASSWORD`, (있으면) `GEMINI_API_KEY` 를 넣고 **Deploy**.
+4. **저장소 붙이기** (학생 기록 저장할 곳, Supabase 대신):
+   프로젝트 → **Storage** 탭 → **Create Database** → **Upstash for Redis**(무료) → 이 프로젝트에 **Connect**.
+   `KV_REST_API_URL`·`KV_REST_API_TOKEN` 이 자동으로 들어갑니다.
+   그다음 **Deployments** 탭 → 맨 위 배포 **⋯ → Redeploy** (새 환경변수는 다시 배포해야 적용).
+   - Supabase 키를 넣으면 그쪽이 먼저 쓰입니다. 둘 다 없으면 배포 사이트에 "설정이 아직 끝나지 않았어요"가 나옵니다.
+   - 선생님이 고친 학습 내용도 이 저장소에 따로 저장됩니다 (원본 `data/seed/*.json` 은 그대로).
+5. 태블릿 크롬에서 사이트를 열고 메뉴 → **홈 화면에 추가**.

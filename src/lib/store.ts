@@ -4,10 +4,12 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { connection } from "next/server";
 import { db } from "./db";
+import { hasRedis, redisStore } from "./store-redis";
 
 // ─────────────────────────────────────────────────────────────
 // 저장소 한 곳.
 //  - .env.local 에 SUPABASE_URL·SUPABASE_SECRET_KEY 가 있으면 → Supabase
+//  - 버셀 저장소(Upstash Redis) 키가 있으면 → Redis (store-redis.ts)
 //  - 없으면 (개발 중에만) → 내 PC의 .local-data/db.json 파일
 // 화면·동작 코드는 store() 만 부르므로, 나중에 키만 넣으면 Supabase 로 바뀝니다.
 // ─────────────────────────────────────────────────────────────
@@ -169,7 +171,7 @@ export interface Store {
   /** 새 학년 시작: 학생과 학생 기록을 모두 지움 (어휘·문제·금지어는 남김) */
   resetStudents(): Promise<void>;
 
-  kind: "supabase" | "local";
+  kind: "supabase" | "redis" | "local";
   listVocab(grade: number): Promise<VocabRow[]>;
   listStage2(grade: number): Promise<Stage2Row[]>;
   listStage3(grade: number): Promise<Stage3Row[]>;
@@ -199,12 +201,14 @@ const hasSupabase = () => Boolean(process.env.SUPABASE_URL && process.env.SUPABA
 /** 페이지 맨 앞에서 부릅니다. 요청마다 새로 그리게 하고, 저장소를 쓸 수 있는지 알려 줍니다. */
 export async function storeReady() {
   await connection();
-  // 배포(production)에서는 파일 저장이 안 되므로 Supabase 가 꼭 있어야 합니다.
-  return hasSupabase() || process.env.NODE_ENV !== "production";
+  // 배포(production)에서는 파일 저장이 안 되므로 버셀 저장소(Redis)나 Supabase 가 꼭 있어야 합니다.
+  return hasSupabase() || hasRedis() || process.env.NODE_ENV !== "production";
 }
 
 export function store(): Store {
-  return hasSupabase() ? supabaseStore : localStore;
+  if (hasSupabase()) return supabaseStore;
+  if (hasRedis()) return redisStore;
+  return localStore;
 }
 
 // ── Supabase ────────────────────────────────────────────────
