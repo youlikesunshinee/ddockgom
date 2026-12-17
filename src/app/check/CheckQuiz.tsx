@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Nick } from "@/components/Phrases";
+import Backdrop from "@/components/Backdrop";
 import { useState, useTransition } from "react";
 import { submitDiagnosis, type DiagAnswer, type DiagResult } from "@/app/actions/diagnosis";
 import type { DiagItem } from "@/lib/diagnosis";
@@ -118,5 +119,10 @@ export default function CheckQuiz({ nickname, items }: { nickname: string; items
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">{children}</main>;
+  return (
+    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">
+      <Backdrop />
+      {children}
+    </main>
+  );
 }

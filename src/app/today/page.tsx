@@ -26,6 +26,7 @@ import Notebook from "./Notebook";
 import { Bubble, SubmitButton } from "./parts";
 import { Nick } from "@/components/Phrases";
 import Celebrate from "./Celebrate";
+import Backdrop from "@/components/Backdrop";
 
 export const metadata = { title: "오늘의 수사 · 똑똑아침말" };
 
@@ -48,6 +49,7 @@ export default async function TodayPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">
+      <Backdrop />
       <header className="mb-6 flex items-center justify-between gap-3 rounded-2xl bg-card px-5 py-3">
         <span className="font-bold">
           🔎 <Nick>{me.nickname}</Nick> 탐정
