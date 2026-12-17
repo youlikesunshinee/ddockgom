@@ -9,6 +9,16 @@ export const metadata: Metadata = {
   title: "똑똑아침말",
   description: "매일 아침 5~10분, 필수 어휘 1,200개로 어휘력·문해력을 키우는 AI 튜터",
   appleWebApp: { capable: true, title: "똑똑아침말" },
+  // 링크를 보낼 때 미리보기 (그림은 opengraph-image.tsx)
+  metadataBase: new URL("https://ddockgom.vercel.app"),
+  openGraph: {
+    title: "똑똑아침말 · 단어 탐정 사무소",
+    description: "똑곰이와 함께 매일 아침 단어 단서를 찾아요! 어휘력·문해력을 키우는 AI 단어 탐정 놀이",
+    siteName: "똑똑아침말",
+    locale: "ko_KR",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

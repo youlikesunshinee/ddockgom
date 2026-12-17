@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   // 교사 어휘 엑셀 올리기 (약 0.3MB) 여유
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
   // 학습 데이터 원본(data/seed/*.json)을 버셀 서버에도 함께 올림
-  outputFileTracingIncludes: { "/**": ["./data/seed/*.json"] },
+  outputFileTracingIncludes: { "/**": ["./data/seed/*.json", "./src/app/og-bg.jpg"] },
   turbopack: {
     rules: {
       "*.css": {
