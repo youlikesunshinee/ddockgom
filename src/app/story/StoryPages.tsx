@@ -6,6 +6,7 @@ import { finishStory } from "@/app/actions/story";
 import { SubmitButton } from "@/app/today/parts";
 import { phrases } from "@/components/Phrases";
 import { markNick } from "@/lib/nick";
+import Ico from "@/components/Ico";
 
 type Line = { who?: string; text: string };
 
@@ -103,15 +104,19 @@ export default function StoryPages({ nickname }: { nickname: string }) {
 
       <div className="mt-6 flex items-center justify-between gap-4">
         <button className="btn btn-soft" onClick={() => setI(i - 1)} disabled={i === 0}>
-          ← 앞으로
+          <Ico i="⬅️">앞으로</Ico>
         </button>
         {last ? (
           <form action={finishStory}>
-            <SubmitButton>좋아, 같이 하자!</SubmitButton>
+            <SubmitButton>
+              <Ico i="🤝">좋아, 같이 하자!</Ico>
+            </SubmitButton>
           </form>
         ) : (
           <button className="btn" onClick={() => setI(i + 1)}>
-            다음 →
+            <Ico i="➡️" after>
+              다음
+            </Ico>
           </button>
         )}
       </div>

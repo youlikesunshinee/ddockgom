@@ -5,6 +5,8 @@ import { completeStage, recordAnswer } from "@/app/actions/learning";
 import type { QuizItem } from "@/lib/learning";
 import { BEAR, HAM, type StageLines } from "@/lib/lines";
 import { Bubble, Progress, SubmitButton } from "./parts";
+import { sfx } from "@/lib/sound";
+import Ico from "@/components/Ico";
 
 const BLANK = "{{빈칸}}";
 const MARKS = ["①", "②", "③", "④"];
@@ -77,7 +79,9 @@ export default function Quiz({
           {lines.correct}
         </Bubble>
         <form action={() => completeStage(setId, stage)} className="mt-8">
-          <SubmitButton>오늘 수사 마치기 ✓</SubmitButton>
+          <SubmitButton>
+            <Ico i="✅">오늘 수사 마치기</Ico>
+          </SubmitButton>
         </form>
       </section>
     );
@@ -101,15 +105,19 @@ export default function Quiz({
   function choose(i: number) {
     if (done || saving || wrong.includes(i)) return;
     if (i === q.answer) {
+      sfx("correct");
       setStatus("correct");
       void save(wrong.length === 0);
       return;
     }
     const w = [...wrong, i];
     setWrong(w);
+    sfx("wrong");
     if (w.length >= 3) {
       setStatus("reveal");
       void save(false);
+    } else {
+      sfx("hint", 0.35); // 별햄이 힌트 반짝
     }
   }
 
@@ -202,11 +210,19 @@ export default function Quiz({
           ) : null}
           {saveError ? (
             <button className="btn" onClick={() => save(status === "correct" && wrong.length === 0)}>
-              다시 저장
+              <Ico i="💾">다시 저장</Ico>
             </button>
           ) : (
             <button className="btn" onClick={next} disabled={saving}>
-              {saving ? "저장하는 중…" : idx === items.length - 1 ? "마지막 문제 끝! →" : "다음 문제 →"}
+              {saving ? (
+                "저장하는 중…"
+              ) : idx === items.length - 1 ? (
+                <Ico i="🏁">마지막 문제 끝!</Ico>
+              ) : (
+                <Ico i="➡️" after>
+                  다음 문제
+                </Ico>
+              )}
             </button>
           )}
         </div>

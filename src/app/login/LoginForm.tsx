@@ -103,7 +103,7 @@ function LoginForm() {
           <PinField name="pin2" label="한 번 더 쓰기" />
           {state.error && <ErrorText>{state.error}</ErrorText>}
           <button className="btn mt-1 rounded-full font-jua text-2xl font-normal shadow-[0_5px_0_#234a80]" disabled={pending}>
-            {pending ? "저장하는 중…" : "비밀번호 정하기"}
+            {pending ? "저장하는 중…" : "🔑 비밀번호 정하기"}
           </button>
         </form>
       </>

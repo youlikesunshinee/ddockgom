@@ -6,6 +6,8 @@ import { submitSentence } from "@/app/actions/sentence";
 import type { SentenceAttempt } from "@/lib/store";
 import { BEAR, HAM, type StageLines } from "@/lib/lines";
 import { Bubble, Progress, SubmitButton } from "./parts";
+import { sfx } from "@/lib/sound";
+import Ico from "@/components/Ico";
 
 type Word = { word: string; pos: string; meaning: string; example: string };
 const MAX = 3;
@@ -40,6 +42,7 @@ export default function Stage4({
       try {
         const r = await submitSentence(setId, text);
         setAttempts(r.attempts);
+        sfx(r.attempts.some((a) => a.passed) ? "correct" : "wrong");
       } catch {
         setError("보내지 못했어요. 문장을 확인하고 다시 눌러 주세요.");
       }
@@ -89,7 +92,11 @@ export default function Stage4({
             <p className="mt-2 text-sm text-ink-soft">실명이나 개인 이야기는 쓰지 않아요.</p>
             <div className="mt-4 text-right">
               <button className="btn" onClick={send} disabled={pending || text.trim().length < 2}>
-                {attempts.length === 0 ? "똑곰이에게 보내기" : `다시 써서 보내기 (${attempts.length}/${MAX - 1})`}
+                {attempts.length === 0 ? (
+                  <Ico i="📮">똑곰이에게 보내기</Ico>
+                ) : (
+                  <Ico i="✏️">{`다시 써서 보내기 (${attempts.length}/${MAX - 1})`}</Ico>
+                )}
               </button>
             </div>
           </>
@@ -132,7 +139,9 @@ export default function Stage4({
 
       {done && (
         <form action={() => completeStage(setId, 4)} className="mt-6 text-right">
-          <SubmitButton>오늘 수사 마치기 ✓</SubmitButton>
+          <SubmitButton>
+            <Ico i="✅">오늘 수사 마치기</Ico>
+          </SubmitButton>
         </form>
       )}
     </section>

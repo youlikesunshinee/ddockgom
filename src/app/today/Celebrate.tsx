@@ -1,4 +1,5 @@
 import Image from "next/image";
+import FinishSound from "./FinishSound";
 
 // 수사 완료 축하: 선생님 그림(머리에 별햄이를 얹은 똑곰이)이 통통 뛰며 반겨 주고, 둘레에 별·색종이가 반짝
 const BITS = [
@@ -16,6 +17,7 @@ const BITS = [
 export default function Celebrate() {
   return (
     <div className="celebrate relative mx-auto h-44 w-80" aria-hidden>
+      <FinishSound />
       {BITS.map((b, i) => (
         <span
           key={i}

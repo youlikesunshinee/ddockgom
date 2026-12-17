@@ -5,6 +5,8 @@ import { completeStage } from "@/app/actions/learning";
 import type { Card } from "@/lib/learning";
 import { BEAR, STAGE1_LINES } from "@/lib/lines";
 import { Bubble, Progress, SubmitButton } from "./parts";
+import { sfx } from "@/lib/sound";
+import Ico from "@/components/Ico";
 
 /** 예문 속 단어(또는 바뀌지 않는 앞부분)를 굵게 */
 function Example({ text, word }: { text: string; word: string }) {
@@ -22,7 +24,11 @@ function Example({ text, word }: { text: string; word: string }) {
 
 // 1단계: 단어 카드 8장을 넘겨 보기. 마지막 장까지 보면 완료 (PRD 6.5)
 export default function Stage1Cards({ setId, cards, intro }: { setId: string; cards: Card[]; intro: string }) {
-  const [idx, go] = useState(0);
+  const [idx, setIdx] = useState(0);
+  const go = (i: number) => {
+    sfx("flip"); // 카드 넘기는 쉭 소리
+    setIdx(i);
+  };
   const c = cards[idx];
   const last = idx === cards.length - 1;
 
@@ -50,15 +56,19 @@ export default function Stage1Cards({ setId, cards, intro }: { setId: string; ca
 
       <div className="mt-6 flex items-center justify-between gap-4">
         <button className="btn btn-soft" onClick={() => go(idx - 1)} disabled={idx === 0}>
-          ← 앞 카드
+          <Ico i="⬅️">앞 카드</Ico>
         </button>
         {!last ? (
           <button className="btn" onClick={() => go(idx + 1)}>
-            다음 카드 →
+            <Ico i="➡️" after>
+              다음 카드
+            </Ico>
           </button>
         ) : (
           <form action={() => completeStage(setId, 1)}>
-            <SubmitButton>수사 파일 덮기 ✓</SubmitButton>
+            <SubmitButton>
+              <Ico i="📁">수사 파일 덮기</Ico>
+            </SubmitButton>
           </form>
         )}
       </div>

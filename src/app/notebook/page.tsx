@@ -5,6 +5,8 @@ import SetupNotice from "@/components/SetupNotice";
 import Notebook from "@/app/today/Notebook";
 import { BEAR } from "@/lib/lines";
 import { Bubble } from "@/app/today/parts";
+import Ico from "@/components/Ico";
+import SoundToggle from "@/components/SoundToggle";
 
 export const metadata = { title: "수사 수첩 · 똑똑아침말" };
 
@@ -28,9 +30,12 @@ export default async function NotebookPage({ searchParams }: PageProps<"/noteboo
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
       <header className="mb-4 flex items-center justify-between">
         <h1 className="text-2xl font-bold">📒 수사 수첩</h1>
-        <Link href="/today" className="btn btn-soft min-h-0 px-4 py-2">
-          오늘의 수사로
-        </Link>
+        <span className="flex items-center gap-2">
+          <SoundToggle />
+          <Link href="/today" className="btn btn-soft min-h-0 px-4 py-2">
+            <Ico i="🔎">오늘의 수사로</Ico>
+          </Link>
+        </span>
       </header>
 
       {!set ? (
@@ -46,7 +51,7 @@ export default async function NotebookPage({ searchParams }: PageProps<"/noteboo
           <nav className="mt-5 flex items-center justify-between" aria-label="수첩 넘기기">
             {i > 0 ? (
               <Link href={`/notebook?p=${i - 1}`} className="btn btn-soft">
-                ← 지난 주
+                <Ico i="⬅️">지난 주</Ico>
               </Link>
             ) : (
               <span />
@@ -56,7 +61,9 @@ export default async function NotebookPage({ searchParams }: PageProps<"/noteboo
             </span>
             {i < done.length - 1 ? (
               <Link href={`/notebook?p=${i + 1}`} className="btn btn-soft">
-                다음 주 →
+                <Ico i="➡️" after>
+                  다음 주
+                </Ico>
               </Link>
             ) : (
               <span />

@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { sfx } from "@/lib/sound";
+import Ico from "@/components/Ico";
 import type { Place } from "@/lib/places";
 import { phrases } from "@/components/Phrases";
 import { Bubble } from "./parts";
@@ -22,6 +24,14 @@ export default function PlaceIntro({
   children: React.ReactNode;
 }) {
   const [started, setStarted] = useState(!show);
+
+  // 도착하면 두-둥, 깡깡단이 나타날 때(그림 애니메이션 0.9초) 뿅
+  useEffect(() => {
+    if (started) return;
+    sfx("arrive");
+    sfx("pop", 0.95);
+  }, [started]);
+
   if (started) return <>{children}</>;
 
   return (
@@ -42,7 +52,7 @@ export default function PlaceIntro({
       </div>
       <div className="mt-6 text-right">
         <button className="btn" onClick={() => setStarted(true)}>
-          단서 찾으러 가기! →
+          <Ico i="🔍">단서 찾으러 가기!</Ico>
         </button>
       </div>
     </section>

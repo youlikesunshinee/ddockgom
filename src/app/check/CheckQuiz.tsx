@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { Nick } from "@/components/Phrases";
 import Backdrop from "@/components/Backdrop";
+import Ico from "@/components/Ico";
+import SoundToggle from "@/components/SoundToggle";
 import { useState, useTransition } from "react";
 import { submitDiagnosis, type DiagAnswer, type DiagResult } from "@/app/actions/diagnosis";
 import type { DiagItem } from "@/lib/diagnosis";
@@ -52,7 +54,7 @@ export default function CheckQuiz({ nickname, items }: { nickname: string; items
         </div>
         <div className="mt-8 text-center">
           <button className="btn" onClick={() => setStarted(true)}>
-            실력 확인 시작!
+            <Ico i="🎯">실력 확인 시작!</Ico>
           </button>
         </div>
       </Shell>
@@ -73,7 +75,7 @@ export default function CheckQuiz({ nickname, items }: { nickname: string; items
         </div>
         <div className="mt-8 text-center">
           <Link href="/today" className="btn">
-            첫 수사 시작하기 →
+            <Ico i="🚀">첫 수사 시작하기</Ico>
           </Link>
         </div>
       </Shell>
@@ -101,7 +103,7 @@ export default function CheckQuiz({ nickname, items }: { nickname: string; items
             </button>
           ))}
           <button disabled={busy} onClick={() => pick(0)} className="btn btn-soft mt-2 self-end">
-            잘 모르겠어요
+            <Ico i="🤔">잘 모르겠어요</Ico>
           </button>
         </div>
       </article>
@@ -110,7 +112,7 @@ export default function CheckQuiz({ nickname, items }: { nickname: string; items
         <div className="mt-4 text-center">
           <p className="mb-2 text-danger">{error}</p>
           <button className="btn" onClick={() => send(answers)}>
-            다시 보내기
+            <Ico i="📮">다시 보내기</Ico>
           </button>
         </div>
       )}
@@ -122,6 +124,9 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">
       <Backdrop />
+      <div className="-mt-4 mb-2 flex justify-end">
+        <SoundToggle />
+      </div>
       {children}
     </main>
   );

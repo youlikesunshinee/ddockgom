@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { phrases } from "@/components/Phrases";
 import { markNick } from "@/lib/nick";
+import Ico from "@/components/Ico";
 import { SubmitButton } from "./parts";
 
 type Line = { readonly who?: string; readonly text: string };
@@ -40,7 +41,9 @@ export default function SceneCard({
         })}
       </div>
       <form action={action} className="mt-6 text-right">
-        <SubmitButton>{button}</SubmitButton>
+        <SubmitButton>
+          <Ico i="🔎">{button}</Ico>
+        </SubmitButton>
       </form>
     </section>
   );

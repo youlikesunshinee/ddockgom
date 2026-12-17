@@ -29,6 +29,8 @@ import Celebrate from "./Celebrate";
 import Backdrop from "@/components/Backdrop";
 import { placeFor } from "@/lib/places";
 import PlaceIntro from "./PlaceIntro";
+import Ico, { IcoTile } from "@/components/Ico";
+import SoundToggle from "@/components/SoundToggle";
 
 export const metadata = { title: "오늘의 수사 · 똑똑아침말" };
 
@@ -53,17 +55,22 @@ export default async function TodayPage() {
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">
       {/* 배경: 오늘 수사하는 장소 (끝난 날은 마을 전체) */}
       <Backdrop img={today.kind === "stage" && !today.scene ? placeFor(today.stage, today.set.week_no).img : undefined} />
-      <header className="mb-6 flex items-center justify-between gap-3 rounded-2xl bg-card px-5 py-3">
-        <span className="font-bold">
-          🔎 <Nick>{me.nickname}</Nick> 탐정
+      <header className="mb-6 flex items-center justify-between gap-3 rounded-2xl bg-card px-5 py-2">
+        <span className="flex flex-col">
+          <span className="font-bold">
+            🔎 <Nick>{me.nickname}</Nick> 탐정
+          </span>
+          <span className="text-sm text-ink-soft">{weekLabel}</span>
         </span>
-        <span className="flex items-center gap-4 text-ink-soft">
-          {weekLabel}
-          <Link href="/notebook" className="font-bold text-coat underline-offset-4 hover:underline">
-            수사 수첩
+        <span className="flex items-center gap-1">
+          <SoundToggle />
+          <Link href="/notebook" className="text-coat">
+            <IcoTile i="📒">수사 수첩</IcoTile>
           </Link>
           <form action={logoutStudent}>
-            <button className="text-sm text-ink-soft underline underline-offset-4">나가기</button>
+            <button className="text-ink-soft">
+              <IcoTile i="🚪">나가기</IcoTile>
+            </button>
           </form>
         </span>
       </header>
@@ -235,7 +242,9 @@ async function Body({ me, today }: { me: CurrentStudent; today: Today }) {
           </div>
         </div>
         <form action={completeStage.bind(null, set.id, 5)} className="mt-8">
-          <SubmitButton>수사 수첩에 적기 ✓</SubmitButton>
+          <SubmitButton>
+            <Ico i="📒">수사 수첩에 적기</Ico>
+          </SubmitButton>
         </form>
       </Center>
     );

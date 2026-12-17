@@ -28,7 +28,7 @@ export default function InstallPage() {
       </ol>
       <p className="mt-10 text-center">
         <Link href="/login" className="btn">
-          들어가기 화면으로
+          🏠 들어가기 화면으로
         </Link>
       </p>
     </main>
