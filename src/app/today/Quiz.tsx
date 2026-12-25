@@ -137,13 +137,12 @@ export default function Quiz({
       <Progress stage={stage} current={idx + 1} total={items.length} />
       </div>
 
-      {showAgent && (
-        <div className="mb-4 wide:col-start-2 wide:row-start-2">
-          <Bubble img={lines.img} name={lines.name} tone={status === "correct" ? "good" : "plain"}>
-            {agentLine}
-          </Bubble>
-        </div>
-      )}
+      {/* 세로 화면은 필요할 때만, 가로 화면은 오른쪽이 비지 않게 늘 보임 */}
+      <div className={`mb-4 wide:col-start-2 wide:row-start-2 ${showAgent ? "" : "hidden wide:block"}`}>
+        <Bubble img={lines.img} name={lines.name} tone={status === "correct" ? "good" : "plain"}>
+          {agentLine}
+        </Bubble>
+      </div>
 
       <article className="wide:col-start-1 wide:row-start-2 wide:row-span-3 wide:self-start rounded-3xl border-2 border-line bg-card px-7 py-7">
         <p className="mb-3 inline-block rounded-full bg-paper px-3 text-base text-ink-soft">{q.label}</p>
