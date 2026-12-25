@@ -23,13 +23,13 @@ export default function SceneCard({
   action: () => Promise<void>;
 }) {
   return (
-    <section>
+    <section className="mx-auto max-w-3xl">
       {/* 그림 아래쪽 빈 종이 부분은 잘라 내고 글은 단색 바탕에 */}
-      <div className="relative w-full overflow-hidden rounded-3xl bg-paper" style={{ aspectRatio: "1344 / 580" }}>
+      <div className="relative w-full overflow-hidden rounded-3xl bg-paper wide:mx-auto wide:w-[106vh] wide:max-w-full" style={{ aspectRatio: "1344 / 580" }}>
         <Image src={img} alt={title} fill priority sizes="(max-width: 900px) 100vw, 900px" className="object-cover object-top" />
       </div>
       {/* 시작 이야기와 같은 대사 글꼴, 문장·쉼표에서 먼저 줄바꿈 후 길이 맞춤 */}
-      <div className="bubble-text mt-6 flex flex-col gap-3 rounded-3xl bg-card px-6 py-6 text-center text-xl leading-relaxed">
+      <div className="bubble-text mt-6 flex flex-col gap-3 rounded-3xl bg-card px-6 py-6 wide:mt-4 wide:py-4 text-center text-xl leading-relaxed">
         {lines.map((l, k) => {
           const text = l.text.replaceAll("{nick}", markNick(nick));
           return (
@@ -40,7 +40,7 @@ export default function SceneCard({
           );
         })}
       </div>
-      <form action={action} className="mt-6 text-right">
+      <form action={action} className="mt-6 text-right wide:mt-4">
         <SubmitButton>
           <Ico i="🔎">{button}</Ico>
         </SubmitButton>

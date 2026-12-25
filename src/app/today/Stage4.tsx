@@ -52,15 +52,17 @@ export default function Stage4({
   const agentLine = !last ? lines.enter : passed && attempts.length === 1 ? lines.correct : passed ? lines.correct : lines.wrong;
 
   return (
-    <section>
+    <section className="wide:grid wide:grid-cols-[1.5fr_1fr] wide:grid-rows-[auto_auto_auto_1fr] wide:gap-x-6">
+      <div className="wide:col-span-2">
       <Progress label="4단계 · 문장 만들기" current={Math.min(attempts.length + (done ? 0 : 1), MAX)} total={MAX} />
-      <div className="mb-4">
+      </div>
+      <div className="mb-4 wide:col-start-2 wide:row-start-2">
         <Bubble img={lines.img} name={lines.name} tone={passed ? "good" : "plain"}>
           {agentLine}
         </Bubble>
       </div>
 
-      <article className="rounded-3xl border-2 border-line bg-card px-7 py-6">
+      <article className="wide:col-start-1 wide:row-start-2 wide:row-span-3 wide:self-start rounded-3xl border-2 border-line bg-card px-7 py-6">
         <p className="mb-3 text-lg font-bold">
           {situation
             ? "이 표현이 어울리는 상황을 문장으로 써 보세요. (표현을 꼭 넣지 않아도 돼요)"
@@ -103,8 +105,9 @@ export default function Stage4({
         )}
       </article>
 
+      <div className="wide:col-start-2 wide:row-start-3">
       {pending && (
-        <div className="mt-5" role="status">
+        <div className="mt-5 wide:mt-0" role="status">
           <Bubble img={BEAR.img} name={BEAR.name}>
             똑곰이가 문장을 읽는 중이에요 (조금만 기다려요)…
           </Bubble>
@@ -113,7 +116,7 @@ export default function Stage4({
       {error && <p className="mt-4 text-danger">{error}</p>}
 
       {last && !pending && (
-        <div className="mt-5 flex flex-col gap-3">
+        <div className="mt-5 flex flex-col gap-3 wide:mt-0">
           <p className="rounded-2xl bg-card px-5 py-3 text-lg">
             <span className="mr-2 text-sm text-ink-soft">내 문장</span>
             {last.text}
@@ -144,6 +147,7 @@ export default function Stage4({
           </SubmitButton>
         </form>
       )}
+      </div>
     </section>
   );
 }

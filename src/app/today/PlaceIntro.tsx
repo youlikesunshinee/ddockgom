@@ -44,6 +44,8 @@ export default function PlaceIntro({
 
   return (
     <section className="place-intro">
+      <div className="wide:grid wide:grid-cols-[1.4fr_1fr] wide:items-center wide:gap-x-6">
+      <div>
       <p className="mb-3 text-center text-lg font-bold text-ink-soft">📍 {place.name}</p>
       <div className="relative w-full overflow-hidden rounded-3xl border-2 border-line bg-paper" style={{ aspectRatio: "16 / 9" }}>
         <Image src={place.img} alt={place.name} fill priority sizes="(max-width: 900px) 100vw, 800px" className="object-cover" />
@@ -52,7 +54,9 @@ export default function PlaceIntro({
           <Image src={agent.img} alt={agent.name} fill sizes="400px" className="object-contain drop-shadow-lg" />
         </span>
       </div>
-      <p className="bubble-text mt-5 rounded-3xl bg-card px-6 py-4 text-center text-xl leading-relaxed">{phrases(place.arrive)}</p>
+      </div>
+      <div>
+      <p className="bubble-text mt-5 wide:mt-0 rounded-3xl bg-card px-6 py-4 text-center text-xl leading-relaxed">{phrases(place.arrive)}</p>
       <div className="place-agent-line mt-4">
         <Bubble img={agent.img} name={agent.name}>
           {agent.enter}
@@ -62,6 +66,8 @@ export default function PlaceIntro({
         <button className="btn" onClick={() => setPhase("go")}>
           <Ico i="🔍">단서 찾으러 가기!</Ico>
         </button>
+      </div>
+      </div>
       </div>
     </section>
   );

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* 태블릿·노트북을 가로로 볼 때: 그림과 글을 옆으로 나란히 */
+@custom-variant wide (@media (orientation: landscape) and (min-width: 700px));
+
 /* 똑똑아침말 기본 색 (PRD 7.8: 크림색 종이 느낌, 글자 뒤는 단색) */
 :root {
   --paper: #fbf6ea;
@@ -132,7 +135,6 @@ body {
 }
 .book-page {
   position: relative;
-  min-height: 26rem;
   border-radius: 1rem;
   padding: 1.4rem 1.6rem 1.4rem 2.6rem;
   background:
@@ -150,7 +152,7 @@ body {
   paint-order: stroke fill;
 }
 .book-line { min-height: 1.6em; line-height: 1.7; }
-.book-pencil { display: inline-block; margin-left: 2px; font-size: 0.8em; animation: dd-scribble 0.25s ease-in-out infinite alternate; }
+.book-pencil { display: inline-block; position: absolute; margin-left: 2px; font-size: 0.8em; animation: dd-scribble 0.25s ease-in-out infinite alternate; }
 .book-word .book-pencil { -webkit-text-stroke: 0; font-size: 0.6em; vertical-align: 0.4em; }
 .book-slot { display: flex; align-items: baseline; border-bottom: 1.5px solid #e2d6bf; min-height: 2.1rem; padding: 0 0.25rem; border-radius: 0.4rem; }
 .book-slot-now { background: rgba(255, 216, 77, 0.22); }
@@ -210,6 +212,18 @@ body {
   .incident-stage, .incident-bg, .incident-boom span, .incident-actor, .incident-dust, .incident-bit, .incident-text, .incident-next { animation: none; }
   .incident-actor, .incident-dust { display: none; }
 }
+
+/* 화면을 맞추는 동안 안내 (components/ScreenReady.tsx) */
+.screen-ready {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem;
+  background: var(--paper); color: var(--ink); text-align: center; font-size: 1.3rem; font-weight: 700;
+  animation: dd-give-up 0s linear 8s forwards;
+}
+.screen-ready-icon { font-size: 3.4rem; line-height: 1; animation: dd-look 1.2s ease-in-out infinite; }
+@keyframes dd-give-up { to { visibility: hidden; } }
+@keyframes dd-look { 0%, 100% { transform: translateX(-14px) rotate(-10deg); } 50% { transform: translateX(14px) rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) { .screen-ready-icon { animation: none; } }
 
 /* 긴 글 줄바꿈: 문장·쉼표 덩어리에서 먼저, 그다음 줄 길이 비슷하게 (components/Phrases.tsx) */
 .phrase { display: inline-block; max-width: 100%; text-wrap: balance; }

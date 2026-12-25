@@ -25,6 +25,7 @@ import SceneCard from "./SceneCard";
 import Notebook from "./Notebook";
 import { Bubble, SubmitButton } from "./parts";
 import { Nick } from "@/components/Phrases";
+import Fit from "@/components/Fit";
 import Celebrate from "./Celebrate";
 import Backdrop from "@/components/Backdrop";
 import { placeFor } from "@/lib/places";
@@ -53,10 +54,11 @@ export default async function TodayPage() {
       : `${me.currentGrade}학년 단어`;
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">
+    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8 wide:max-w-6xl wide:py-4">
       {/* 배경: 오늘 수사하는 장소 (끝난 날은 마을 전체) */}
       <Backdrop img={today.kind === "stage" && !today.scene ? placeFor(today.stage, today.set.week_no).img : undefined} />
-      <header className="mb-6 flex items-center justify-between gap-3 rounded-2xl bg-card px-5 py-2">
+      <Fit>
+      <header className="mb-6 wide:mb-4 flex items-center justify-between gap-3 rounded-2xl bg-card px-5 py-2">
         <span className="flex flex-col">
           <span className="font-bold">
             🔎 <Nick>{me.nickname}</Nick> 탐정
@@ -77,6 +79,7 @@ export default async function TodayPage() {
       </header>
 
       <Body me={me} today={today} />
+      </Fit>
 
       {isDev && (
         <div className="mt-10 rounded-2xl border-2 border-dashed border-line px-4 py-3 text-sm text-ink-soft">
@@ -130,7 +133,7 @@ async function Body({ me, today }: { me: CurrentStudent; today: Today }) {
     const weekDone = set.next_stage >= 6;
     const words = weekDone ? await weekWords(set.grade, set.word_nos) : [];
     return (
-      <section className="flex flex-col gap-6">
+      <section className={`flex flex-col gap-6 ${weekDone ? "wide:grid wide:grid-cols-2 wide:items-center" : ""}`}>
         <Center>
           <Celebrate />
           <h1 className="mt-3 text-3xl font-bold">오늘 수사 완료!</h1>
@@ -279,5 +282,5 @@ async function weekWords(grade: number, nos: number[]) {
 }
 
 function Center({ children }: { children: React.ReactNode }) {
-  return <section className="rounded-3xl bg-card px-6 py-10 text-center">{children}</section>;
+  return <section className="mx-auto w-full max-w-3xl rounded-3xl bg-card px-6 py-10 text-center wide:py-6">{children}</section>;
 }

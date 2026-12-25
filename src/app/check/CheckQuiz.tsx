@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Nick } from "@/components/Phrases";
 import Backdrop from "@/components/Backdrop";
+import Fit from "@/components/Fit";
 import Ico from "@/components/Ico";
 import SoundToggle from "@/components/SoundToggle";
 import { useState, useTransition } from "react";
@@ -90,7 +91,7 @@ export default function CheckQuiz({ nickname, items }: { nickname: string; items
       <article className="rounded-3xl border-2 border-line bg-card px-7 py-7">
         <p className="text-lg text-ink-soft">이 단어의 뜻은?</p>
         <h2 className="mt-1 text-4xl font-bold tracking-wide">{q.word}</h2>
-        <div className="mt-6 flex flex-col gap-3">
+        <div className="mt-6 flex flex-col gap-3 wide:grid wide:grid-cols-2">
           {q.options.map((o, i) => (
             <button
               key={o.no}
@@ -102,7 +103,7 @@ export default function CheckQuiz({ nickname, items }: { nickname: string; items
               <span>{o.meaning}</span>
             </button>
           ))}
-          <button disabled={busy} onClick={() => pick(0)} className="btn btn-soft mt-2 self-end">
+          <button disabled={busy} onClick={() => pick(0)} className="btn btn-soft mt-2 self-end wide:col-span-2 wide:justify-self-end">
             <Ico i="🤔">잘 모르겠어요</Ico>
           </button>
         </div>
@@ -122,12 +123,14 @@ export default function CheckQuiz({ nickname, items }: { nickname: string; items
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">
+    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8 wide:max-w-4xl wide:py-4">
       <Backdrop />
-      <div className="-mt-4 mb-2 flex justify-end">
+      <Fit>
+      <div className="-mt-4 wide:mt-0 mb-2 flex justify-end">
         <SoundToggle />
       </div>
       {children}
+      </Fit>
     </main>
   );
 }

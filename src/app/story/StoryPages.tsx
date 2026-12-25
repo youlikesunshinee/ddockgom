@@ -6,6 +6,7 @@ import { finishStory } from "@/app/actions/story";
 import { SubmitButton } from "@/app/today/parts";
 import { phrases } from "@/components/Phrases";
 import { markNick } from "@/lib/nick";
+import Fit from "@/components/Fit";
 import Ico from "@/components/Ico";
 
 type Line = { who?: string; text: string };
@@ -74,13 +75,14 @@ export default function StoryPages({ nickname }: { nickname: string }) {
   const last = i === all.length - 1;
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-6">
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-6 wide:py-4">
+      <Fit>
       <p className="bubble-text mb-3 text-center text-lg text-ink-soft" aria-live="polite">
         {i + 1} / {all.length} · {p.title}
       </p>
 
       {/* 그림 아래쪽의 빈 종이 부분은 잘라 내고(위 75%만) 글은 그 아래에 단색 바탕으로 */}
-      <div className="relative w-full overflow-hidden rounded-3xl bg-paper" style={{ aspectRatio: "1344 / 580" }}>
+      <div className="relative w-full overflow-hidden rounded-3xl bg-paper wide:mx-auto wide:w-[106vh] wide:max-w-full" style={{ aspectRatio: "1344 / 580" }}>
         <Image
           src={`/art/story-${i + 1}.png`}
           alt={p.title}
@@ -92,7 +94,7 @@ export default function StoryPages({ nickname }: { nickname: string }) {
       </div>
 
       {/* 말풍선과 같은 대사 글꼴, 줄 길이 비슷하게 가운데로 */}
-      <section className="bubble-text mt-6 flex flex-col gap-3 rounded-3xl bg-card px-6 py-6 text-center text-xl leading-relaxed">
+      <section className="bubble-text mt-6 flex flex-col gap-3 rounded-3xl bg-card px-6 py-6 wide:mt-4 wide:py-4 text-center text-xl leading-relaxed">
         {p.lines.map((l, k) => (
           // 캐릭터 대사는 왼쪽, 해설은 가운데
           <p key={k} className={l.who ? "text-left" : "text-center"}>
@@ -102,7 +104,7 @@ export default function StoryPages({ nickname }: { nickname: string }) {
         ))}
       </section>
 
-      <div className="mt-6 flex items-center justify-between gap-4">
+      <div className="mt-6 flex items-center justify-between gap-4 wide:mt-4">
         <button className="btn btn-soft" onClick={() => setI(i - 1)} disabled={i === 0}>
           <Ico i="⬅️">앞으로</Ico>
         </button>
@@ -120,6 +122,7 @@ export default function StoryPages({ nickname }: { nickname: string }) {
           </button>
         )}
       </div>
+      </Fit>
     </main>
   );
 }

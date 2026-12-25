@@ -29,8 +29,8 @@ export default function IncidentScene({
   }, []);
 
   return (
-    <section className="incident" aria-live="polite">
-      <div className="incident-stage relative w-full overflow-hidden rounded-3xl border-2 border-line bg-ink" style={{ aspectRatio: "16 / 9" }}>
+    <section className="incident wide:grid wide:grid-cols-[1.5fr_1fr] wide:items-center wide:gap-x-6" aria-live="polite">
+      <div className="incident-stage wide:row-span-2 relative w-full overflow-hidden rounded-3xl border-2 border-line bg-ink" style={{ aspectRatio: "16 / 9" }}>
         <Image src={img} alt="" fill priority sizes="(max-width: 900px) 100vw, 800px" className="incident-bg object-cover" />
         {/* 흙먼지 */}
         {[0, 1, 2, 3, 4].map((k) => (
@@ -55,10 +55,10 @@ export default function IncidentScene({
           <span>{incident.boom}</span>
         </p>
       </div>
-      <p className="incident-text bubble-text mt-5 rounded-3xl bg-card px-6 py-4 text-center text-xl leading-relaxed">
+      <p className="incident-text bubble-text mt-5 wide:mt-0 wide:self-end rounded-3xl bg-card px-6 py-4 text-center text-xl leading-relaxed">
         {phrases(incident.text)}
       </p>
-      <div className="incident-next mt-6 text-right">
+      <div className="incident-next mt-6 text-right wide:mt-4 wide:self-start">
         <button className="btn" onClick={onNext}>
           <Ico i="🏃">{incident.button}</Ico>
         </button>

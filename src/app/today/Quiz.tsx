@@ -132,18 +132,20 @@ export default function Quiz({
   const showAgent = idx === firstOpen || wrong.length > 0 || status === "correct";
 
   return (
-    <section>
+    <section className="wide:grid wide:grid-cols-[1.5fr_1fr] wide:grid-rows-[auto_auto_auto_1fr] wide:gap-x-6">
+      <div className="wide:col-span-2">
       <Progress stage={stage} current={idx + 1} total={items.length} />
+      </div>
 
       {showAgent && (
-        <div className="mb-4">
+        <div className="mb-4 wide:col-start-2 wide:row-start-2">
           <Bubble img={lines.img} name={lines.name} tone={status === "correct" ? "good" : "plain"}>
             {agentLine}
           </Bubble>
         </div>
       )}
 
-      <article className="rounded-3xl border-2 border-line bg-card px-7 py-7">
+      <article className="wide:col-start-1 wide:row-start-2 wide:row-span-3 wide:self-start rounded-3xl border-2 border-line bg-card px-7 py-7">
         <p className="mb-3 inline-block rounded-full bg-paper px-3 text-base text-ink-soft">{q.label}</p>
         {q.prompt.includes(BLANK) ? (
           <Sentence text={q.prompt} fill={done ? q.options[q.answer] : null} />
@@ -177,7 +179,7 @@ export default function Quiz({
         </div>
       </article>
 
-      <div className="mt-5 flex flex-col gap-3">
+      <div className="mt-5 flex flex-col gap-3 wide:col-start-2 wide:row-start-3 wide:mt-0">
         {status === "ask" && wrong.length === 1 && (
           <Bubble img={HAM.img} name={HAM.name} tone="hint">
             반짝! {q.hint1}
@@ -202,7 +204,7 @@ export default function Quiz({
       </div>
 
       {done && (
-        <div className="mt-6 text-right">
+        <div className="mt-6 text-right wide:col-start-2 wide:row-start-4 wide:mt-4">
           {saveError ? (
             <p className="mb-2 text-danger">
               기록이 저장되지 않았어요. 인터넷을 확인하고 다시 눌러 주세요.

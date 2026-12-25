@@ -36,6 +36,13 @@ const Pencil = () => (
   </span>
 );
 
+/** 아직 안 적은 글자: 안 보이게 자리만 잡아 둠 (적는 동안 공책이 늘어나거나 줄이 바뀌지 않게) */
+const Rest = ({ text }: { text: string }) => (
+  <span className="invisible" aria-hidden>
+    {text}
+  </span>
+);
+
 // 1단계: 수사 파일(책)에 이번 주 단서 8개를 한 단어씩 적어 나가기. 마지막까지 적으면 완료 (PRD 6.5)
 export default function Stage1Cards({
   setId,
@@ -94,16 +101,21 @@ export default function Stage1Cards({
 
   return (
     <section>
-      <Progress stage={1} current={idx + 1} total={cards.length} />
-      <div className="mb-5">
-        <Bubble img={BEAR.img} name={BEAR.name}>
-          {last && done ? STAGE1_LINES.last : intro}
-        </Bubble>
+      <div className="wide:mb-3 wide:flex wide:flex-row-reverse wide:items-center wide:gap-8">
+        <div className="wide:w-1/4">
+          <Progress stage={1} current={idx + 1} total={cards.length} />
+        </div>
+        <div className="mb-5 wide:mb-0 wide:flex-1">
+          <Bubble img={BEAR.img} name={BEAR.name}>
+            {last && done ? STAGE1_LINES.last : intro}
+          </Bubble>
+        </div>
       </div>
 
       {/* 수사 파일: 줄 쳐진 공책. 누르면 적는 중인 글을 바로 다 보여 줌 */}
       <article className="book" aria-live="polite" onClick={() => !done && setT(total)}>
-        <div className="book-page">
+        <div className="book-page wide:grid wide:grid-cols-[1.25fr_1fr] wide:gap-x-8">
+          <div>
           <p className="flex items-center justify-between text-sm text-ink-soft">
             <span>
               📁 수사 파일 · 단서 {idx + 1} · {c.category}
@@ -114,6 +126,7 @@ export default function Stage1Cards({
           <h2 className="book-word mt-2">
             {c.word.slice(0, Math.min(t, wLen))}
             {t < wLen && <Pencil />}
+            <Rest text={c.word.slice(t)} />
           </h2>
           <p className={`mt-1 inline-block rounded-full bg-paper px-3 text-base text-ink-soft transition-opacity ${wordDone ? "opacity-100" : "opacity-0"}`}>
             {c.pos}
@@ -122,15 +135,18 @@ export default function Stage1Cards({
           <p className="book-line mt-4 text-xl">
             {c.meaning.slice(0, Math.max(0, Math.min(mLen, t - wLen)))}
             {t >= wLen && t < wLen + mLen && <Pencil />}
+            <Rest text={c.meaning.slice(Math.max(0, t - wLen))} />
           </p>
           <p className={`book-line mt-3 text-xl transition-opacity ${t > wLen + mLen ? "opacity-100" : "opacity-0"}`}>
             <span className="mr-2 text-base text-ink-soft">예문</span>
             <Example text={c.example} word={c.word} upto={t - wLen - mLen} />
             {t > wLen + mLen && !done && <Pencil />}
+            <Rest text={c.example.slice(Math.max(0, t - wLen - mLen))} />
           </p>
 
           {/* 적어 둔 단서: 한 단어씩 톡톡 쌓여요 */}
-          <div className="mt-7 border-t-2 border-dashed border-line pt-4">
+          </div>
+          <div className="mt-7 border-t-2 border-dashed border-line pt-4 wide:mt-0 wide:border-t-0 wide:border-l-2 wide:pt-0 wide:pl-6">
             <p className="mb-2 text-sm font-bold text-ink-soft">
               적어 둔 단서 {stacked.length} / {cards.length}
             </p>

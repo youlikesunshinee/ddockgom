@@ -5,6 +5,7 @@ import SetupNotice from "@/components/SetupNotice";
 import Notebook from "@/app/today/Notebook";
 import { BEAR } from "@/lib/lines";
 import { Bubble } from "@/app/today/parts";
+import Fit from "@/components/Fit";
 import Ico from "@/components/Ico";
 import SoundToggle from "@/components/SoundToggle";
 
@@ -27,7 +28,8 @@ export default async function NotebookPage({ searchParams }: PageProps<"/noteboo
   }
 
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 wide:py-4">
+      <Fit>
       <header className="mb-4 flex items-center justify-between">
         <h1 className="text-2xl font-bold">📒 수사 수첩</h1>
         <span className="flex items-center gap-2">
@@ -44,10 +46,13 @@ export default async function NotebookPage({ searchParams }: PageProps<"/noteboo
         </Bubble>
       ) : (
         <>
-          <Notebook
-            title={set.is_review_week ? `${set.grade}학년 복습 주간` : `${set.grade}학년 ${set.week_no}주차`}
-            words={words}
-          />
+          {/* 가로 화면: 넘기는 버튼까지 보이게 수첩 크기를 화면 높이에 맞춤 */}
+          <div className="wide:mx-auto wide:w-[120vh] wide:max-w-full">
+            <Notebook
+              title={set.is_review_week ? `${set.grade}학년 복습 주간` : `${set.grade}학년 ${set.week_no}주차`}
+              words={words}
+            />
+          </div>
           <nav className="mt-5 flex items-center justify-between" aria-label="수첩 넘기기">
             {i > 0 ? (
               <Link href={`/notebook?p=${i - 1}`} className="btn btn-soft">
@@ -71,6 +76,7 @@ export default async function NotebookPage({ searchParams }: PageProps<"/noteboo
           </nav>
         </>
       )}
+      </Fit>
     </main>
   );
 }

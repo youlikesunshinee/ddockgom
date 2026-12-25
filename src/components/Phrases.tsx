@@ -7,7 +7,8 @@ export function Nick({ children }: { children: ReactNode }) {
 }
 
 /** markNick() 으로 표시해 둔 별명만 <Nick> 으로 바꿔 보여 줌 */
-function marked(text: string): ReactNode {
+function marked(raw: string): ReactNode {
+  const text = raw.replace(/([」’”])(?=[가-힣])/g, "$1\u2060"); // 닫는 따옴표와 조사(「광복」이)가 다른 줄로 떨어지지 않게
   if (!text.includes(NICK_MARK)) return text;
   return text.split(NICK_MARK).map((part, i) => (i % 2 ? <Nick key={i}>{part}</Nick> : part || null));
 }
